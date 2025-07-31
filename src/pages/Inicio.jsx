@@ -95,7 +95,10 @@ function Inicio() {
 
           <div className="texto-sobre-imagen">   
                <h1>¿Estás lista <br />para tu <br />mejor versión?</h1>
-               <button className="btn-reservar">Reservar</button>
+               <Link to="/reservar" className="btn-reservar1">
+                  Reservar
+                </Link>   
+                
                 
           </div>
           
@@ -124,7 +127,7 @@ function Inicio() {
 
        {/* Servicios */}
       <section className="servicios">
-        <h2>Nuestros Servicios</h2>
+         
         <div className="servicios-lista">
 
           <div className="servicio-item">
@@ -145,11 +148,12 @@ function Inicio() {
               <p>Colores vibrantes y naturales.</p>
           </div>
            
-                  {/* Botón para ir a la página Servicios */}
-              <Link to="/servicios" className="btn-ver-servicios">
+                  
+              
+        </div>
+        <Link to="/servicios" className="btn-ver-servicios">
                 Ver Servicios
               </Link>
-        </div>
        
       </section>
       <section className="testimonios">

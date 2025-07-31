@@ -1,0 +1,90 @@
+ 
+.servicios-columna {
+   display: flex;
+    flex-wrap: wrap;
+   align-items: center;
+   align-content: center;
+   flex-direction: column;
+   width: 100%;
+   padding: 150px;
+  }
+  .servicios-columna .servicio-item p {
+    color: #000; /* negro */
+    font-size: 1rem;
+    margin: 0.3rem 0;
+  }
+  .servicios-columna h1 {
+    color: #000000;
+    font-size: 5rem;
+    font-weight: 200;
+    padding: 50px;
+  }
+  
+  .servicios-columna .servicio-item {
+    /* solo se aplica dentro de servicios-columna */
+    border-top: 1px solid #ccc;
+    padding: 20px;
+    display: flex;
+    max-width: 1000px;
+    justify-content: space-around;
+  }
+  
+  .servicios-columna .servicio-item h2 {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 200;
+  }
+  .titulo-servicio {
+    font-size: 1.5rem;
+    font-weight: 200;
+    color: #000;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.5rem;
+  }
+  
+  .detalle-servicio {
+    color: #000;
+    margin: 0.3rem 0;
+  }
+  .boton-contenedor {
+    position: relative;
+    width: 100%;
+    text-align: left;
+  }
+  
+  .btn-reservar {
+    position: static;
+    display: inline-block;
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background-color: #000000;
+    color: white;
+    height: 40px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+     width: 100px;
+    align-content: center;
+    text-decoration: none;
+    
+  }
+  
+  .btn-reservar:hover {
+    text-decoration: underline;
+  }
+  
+  /* Responsive */
+  @media (max-width: 600px) {
+    .servicios-columna .servicio-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        min-width: 300px;
+      }
+  
+    .btn-reservar {
+      align-self: flex-end;
+    }
+    
+  }
+  

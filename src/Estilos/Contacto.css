@@ -1,0 +1,135 @@
+.seccion-contacto {
+  padding: 100px 20px;
+  background-color: #e9e9e9;
+  text-align: center;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+   
+  justify-content: center;
+  align-content: center;
+}
+
+.titulo-contacto {
+  font-size: 5rem;
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+  color: #000;
+}
+
+.descripcion-contacto {
+  max-width: 800px;
+  margin: 0 auto 3rem auto;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.contenedor-grande-contacto {
+  background-color: #e9e9e9;
+   
+  display: flex;
+  justify-content: center;
+   min-height: 700px;
+   align-content: center;
+  align-items: center;
+   
+   
+}
+
+.contenedor-cajas-contacto {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 2rem;
+  background-color: #e9e9e9;
+  align-content: center;
+  align-items: center;
+  padding: 20px;
+  min-height: 500px;
+  
+}
+
+.caja-contacto {
+  background-color: white;
+  min-width: 500px;
+  min-height: 500px;
+  
+  align-items: center;
+  align-content: center;
+  background-color: #333;
+  
+}
+.caja-contacto1{
+  background-color: white;
+  border: 1px solid #ddd;
+  padding: 2rem;
+  min-width: 500px;
+  min-height: 500px;
+  
+  align-items: center;
+  align-content: center;
+  background-color: #E5DCBC;
+  
+}
+.caja-contacto1 h2{
+  font-weight: 200;
+}
+.caja-contacto1 p {
+  font-style: italic;
+  margin: 10px;
+  
+ 
+}
+.caja-contacto h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #ffffff;
+  font-weight: 200;
+}
+
+.caja-contacto p {
+  font-size: 1rem;
+  color: #ffffff;
+  margin: 0.3rem 0;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .titulo-contacto {
+    font-size: 2.5rem;
+    padding: 1rem;
+  }
+
+  .descripcion-contacto {
+    font-size: 1.5rem;
+    padding: 0 1rem;
+  }
+
+  .contenedor-grande-contacto {
+    flex-direction: column;
+    padding: 20px;
+    min-height: 800px;
+  }
+
+  .contenedor-cajas-contacto {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 10px;
+    min-height: 700px;
+  }
+
+  .caja-contacto,
+  .caja-contacto1 {
+    min-width: auto;
+    width: 100%;
+    min-height: 200px;
+    padding: 1rem;
+  }
+}
+
+
+
+  

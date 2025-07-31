@@ -1,0 +1,140 @@
+ /* Contenedor general del formulario */
+ .contenedor-reservas {
+    max-width: 600px;
+    margin: 100px auto 50px auto;
+    padding: 2rem;
+  
+    background: rgba(255, 255, 255, 0.2); /* fondo translúcido */
+     
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  
+    backdrop-filter: blur(10px); /* desenfoque */
+    -webkit-backdrop-filter: blur(10px); /* para Safari */
+  
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  }
+  
+  
+  /* Título */
+  .contenedor-reservas h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #333;
+    
+  }
+  
+  /* Formulario */
+  .formulario-reserva {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  /* Cada grupo de campo */
+  .campo-formulario {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Etiquetas */
+  .campo-formulario label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #444;
+  }
+  
+  /* Inputs y selects */
+  .campo-formulario input,
+  .campo-formulario select {
+    padding: 0.75rem;
+
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+  
+  /* Botón */
+  .boton-reservar {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background-color: #000000;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    border: none;
+     
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .boton-reservar:hover {
+    background-color: transparent;
+    color: #000000;
+    border: 1px solid;
+    
+  }
+  .modal-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(114, 112, 112, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  
+  .modal-contenido {
+    background-color: rgb(255, 255, 255);
+    padding: 5rem;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+     
+  }
+  .contenedor-parrafos{
+    border: 1px solid;
+     border-color: #c9c9c9;
+    padding: 12px;
+  }
+  .modal-contenido button {
+    margin-top: 2rem;
+    padding: 0.5rem 1.5rem;
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    border: 1px solid;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+  
+  .modal-contenido button:hover {
+    background-color: #000000;
+    color: white;
+  }
+  .modal-contenido h3 {
+     
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .modal-contenido p {
+    margin-bottom: 1rem; /* si usás párrafos, que tengan separación */
+     
+  }
+  /* Responsive para móviles */
+  @media (max-width: 600px) {
+    .contenedor-reservas {
+      margin: 200px 1rem 40px 1rem;
+      padding: 1.5rem;
+    }
+  
+    .boton-reservar {
+      width: 100%;
+    }
+  }
+  
