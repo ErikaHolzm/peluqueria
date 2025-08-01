@@ -36,6 +36,51 @@
    
    
 }
+/*formulario*/
+.formulario-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0px 0px 10px #ccc;
+  max-width: 500px;
+  margin: auto;
+}
+
+.campo-contacto {
+  display: flex;
+  flex-direction: column;
+}
+
+.campo-contacto label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.campo-contacto input,
+.campo-contacto textarea {
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.boton-contacto {
+  padding: 0.8rem;
+  background-color: #ee5454;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.boton-contacto:hover {
+  background-color: #c93d3d;
+}
 
 .contenedor-cajas-contacto {
   display: flex;

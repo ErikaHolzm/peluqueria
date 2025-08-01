@@ -1,8 +1,31 @@
 import './../Estilos/Contacto.css' 
-
+import { useState } from 'react';
 import { Helmet } from 'react-helmet';
 
+
 function Contacto() {
+
+  const [formData, setFormData] = useState({
+    nombre: '',
+    fecha: '',
+    hora: '',
+    servicio: ''
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log('Datos enviados:', formData);
+    // acá va la lógica para enviar al backend
+  };
+
   return (
     <section className="seccion-contacto">
       <Helmet>
@@ -37,6 +60,64 @@ function Contacto() {
           </div>
         </div>
       </div>
+      <form onSubmit={handleSubmit} className="formulario-contacto">
+        <div className="campo-contacto">
+          <label>Nombre:</label>
+          <input
+            type="text"
+            name="nombre"
+            value={formData.nombre}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="campo-contacto">
+          <label>Apellido:</label>
+          <input
+            type="text"
+            name="apellido"
+            value={formData.apellido}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="campo-contacto">
+          <label>Celular:</label>
+          <input
+            type="tel"
+            name="celular"
+            value={formData.celular}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="campo-contacto">
+          <label>Email:</label>
+          <input
+            type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="campo-contacto">
+          <label>Mensaje:</label>
+          <textarea
+            name="mensaje"
+            value={formData.mensaje}
+            onChange={handleChange}
+            rows="5"
+            required
+          />
+        </div>
+
+        <button type="submit" className="boton-contacto">Enviar</button>
+      </form>
     </section>
   );
 }
