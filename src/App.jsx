@@ -4,6 +4,7 @@ import Reservar from './pages/Reservar';
 import AcercaDe from './pages/AcercaDe';
 import Contacto from './pages/Contacto';
 import Servicios from './pages/Servicios';
+import Footer from './components/Footer';
 import './Estilos/Inicio.css'
 
 function App() {
@@ -24,6 +25,10 @@ function App() {
         <Route path="/servicios" element={<Servicios />} />
         <Route path="/contacto" element={<Contacto />} />
       </Routes>
+
+
+
+      <Footer />
     </BrowserRouter>
   );
 }
