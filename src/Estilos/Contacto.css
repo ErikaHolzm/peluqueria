@@ -133,7 +133,7 @@
 }
 
 .boton-contacto:hover {
-  background-color: #ffffff;
+  background-color: transparent;
   color: #000;
   border: 1px solid ;
 }
@@ -201,7 +201,8 @@
 @media (max-width: 600px) {
   .titulo-contacto {
     font-size: 2.5rem;
-    padding: 1rem;
+    padding: 2rem;
+    margin-top: 25px;
   }
 
   .descripcion-contacto {

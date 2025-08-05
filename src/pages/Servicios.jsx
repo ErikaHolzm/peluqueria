@@ -31,7 +31,7 @@ function Servicios() {
         <div className="boton-contenedor">
         <Link to="/reservar" className="btn-reservar"  >
                   Reservar
-                </Link> 
+        </Link> 
          
         </div>
       </div>

@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet';
 import '../Estilos/Inicio.css';
 import { Link } from 'react-router-dom';
 import { FaQuoteLeft } from 'react-icons/fa';
-
+import '../Estilos/Popular.css';
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import banner1 from '../imagenes/banner1.jpg';
 import banner2 from '../imagenes/banner2.jpg';
@@ -10,7 +10,8 @@ import banner3 from '../imagenes/banner3.jpg';
 import imagen3 from '../imagenes/servicios/imagen3.avif';
 import imagen2 from '../imagenes/servicios/imagen2.avif';
 import imagen1 from '../imagenes/servicios/imagen1.avif';
- 
+import fotopopular from "../imagenes/popular/fotopopular.avif";
+
 import { useState, useEffect } from 'react';
 
 
@@ -174,6 +175,29 @@ function Inicio() {
           </div>
         </div>
       </section>
+      <section className="contenedor-popular">
+        <div className='cont-titulo'>
+        <h2 className="titulo-mejor-servicio">Nuestro servicio más popular</h2>
+
+        </div>
+        
+        <div className="servicio-popular-contenedor">
+          <img src={fotopopular} alt="Lavado y secado" className="imagen-servicio-popular" />
+          
+          <div className="info-servicio-popular">
+            <h3>Lavado y secado</h3>
+            <p> 1h</p>
+            <p> $600</p>
+            <div className='contenedor-botn'>
+            <Link to="/reservar" className="btn-ver-servicios1">
+                Reservar
+              </Link>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
 
     </div>
   );

@@ -1,21 +1,25 @@
 /* Footer.css */
-
+body {
+    overflow-x: hidden;
+  }
+  
 .footer {
     background-color: #2f2f2f;
     color: #f0f0f0;
-    padding: 1.5rem 1rem;
+    padding: 1.5rem 0;
     font-size: 1rem;
     min-height: 500px;
     width: 100%;
     display: flex;
     justify-content: center;
+     
   }
   
   .footer-contenido {
     display: flex;
     justify-content: space-between; 
     flex-wrap: wrap;
-    padding: 2rem;
+    padding: 2rem 1rem;
     background-color: #2f2f2f;
     color: white;
     width: 100%;
