@@ -9,8 +9,8 @@
   
 .login-container {
     max-width: 500px;
-    min-height: 500px;
-    max-height: 500px;
+    min-height: 600px;
+    max-height: 600px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -77,25 +77,57 @@
     border: 1px solid black;
     
   }
+
+  .login-container .boton-switch-login {
+    all: unset;
+    color: #000000;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-left: 4px;
+    border: none;
+     
+    display: inline-block;
+  }
+  
+  .login-container .boton-switch-login:hover {
+    color: #77b5f8;
+    border: none;
+  }
+  
   
    
+  
+  .titulo-auth {
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 30px 0;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  
+  
  
 @media (min-width: 768px) and (max-width: 1024px) {
     .login-page {
       padding-top: 100px;
     }
     .login-container {
-      margin-top: 100px;
+      margin-top: 150px;
     }
   }
   
-  @media (max-width: 400px) {
+  @media (max-width: 414px) {
     .login-page {
       padding-top: 180px;
     }
   
     .login-container {
-      margin-top: 200px;
+      margin-top: 150px;
     }
   }
   
