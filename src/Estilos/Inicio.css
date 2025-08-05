@@ -88,13 +88,38 @@
     flex-wrap: wrap;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* opcional: sombra para diferenciar del contenido */
   }
+  .usuario-saludo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;  
+  }
+  .usuario-saludo button {
+    background-color: black;
+    font-weight: 500;
+    border: 1px solid rgb(0, 0, 0);
+    color: white;
+    padding: 0.3rem 0.6rem;
+     margin: 2px;
+    cursor: pointer;
+  }
   
+  .usuario-saludo button:hover {
+    background-color: transparent;
+    color: black;
+    transition:   0.3s ease;
+     
+  }
   .menu-nav a {
     color: #333;
     text-decoration: none;
     font-weight: 200;
     font-size: 1.1rem;
     padding: 5px 10px;
+    transition: color 0.3s ease;
+     
+  }
+  .menu-nav a:hover {
+    color: #666666;
      
      
   }
@@ -131,6 +156,25 @@
        
       
     }
+    /*estilos btn iniciar sesion icono*/
+    .login-link {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    
+    .login-link:hover {
+      color: #666666; /* o cualquier color que combine con tu diseño */
+    }
+    
+    .login-icon {
+      font-size: 1rem;
+    }
+    
     /*estilos para el boton de ver servicios hover*/
     .btn-ver-servicios:hover {
         transition: background-color 0.3s ease;
@@ -450,14 +494,15 @@
     .menu-hamburguesa {
         display: block;
         position: absolute;
-        top: 100px;
+        top: 160px;
         right: 20px;
         font-size: 2.5rem;
         background: none;
         border: none;
-        color: white;
-        z-index: 1000;
+        color: rgb(0, 0, 0);
+        z-index: 11000;
         cursor: pointer;
+
       }
     .servicio-item {
         width: 90%;
@@ -479,7 +524,7 @@
         
       }
       .btn-reservar-mobile {
-        background-color: #000000;
+        background-color: #ffffff;
         color: rgb(0, 0, 0);
         border: none;
         padding: 10px 16px;
@@ -500,7 +545,7 @@
         align-items: flex-end;
         gap: 10px;
         position: absolute;
-        top: 160px;
+        top: 210px;
         right: 20px;
         background-color: rgba(0, 0, 0, 0.9);
          padding: 7px;
@@ -508,9 +553,12 @@
         z-index: 999;
 
   }
-  .btn-ver-servicios {
-     margin: 20px;
-}
+      .btn-ver-servicios {
+        margin: 20px;
+    }
+    .inicio-container{
+      padding-top: 170px;
+    }
  
   
    

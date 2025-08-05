@@ -21,7 +21,7 @@
   }
   
   .servicios-columna .servicio-item {
-    /* solo se aplica dentro de servicios-columna */
+     
     border-top: 1px solid #ccc;
     padding: 20px;
     display: flex;
