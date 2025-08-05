@@ -1,0 +1,575 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+.inicio-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* Centra horizontalmente */
+    justify-content: center;  /* Centra verticalmente */
+    height: 100%;            /* Altura total de la pantalla */
+    width: 100%;             /* Ancho total de la pantalla */
+    margin: 0 auto;           /* Centrar el contenedor horizontalmente si max-width está */
+    background-color: #e9e9e9;
+    padding-top: 90px;
+    color: rgb(0, 0, 0);
+     
+    box-sizing: border-box;   /* Para que padding no aumente el ancho total */
+  }
+  .slider {
+    position: relative;
+    width: 1500px;
+    max-width: 100%;
+    height: 500px; /* altura fija para todas las imágenes */
+    margin: 0 auto;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+     
+     
+  }
+  .imagen-slider {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: sepia(0.5) saturate(0.20) brightness(0.9);
+    transition: opacity 0.5s ease-in-out;
+    height: 500px;
+     
+  }
+  
+  
+  
+  .slider button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background-color: transparent;
+    font-size: 2rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    user-select: none;
+    transition: background-color 0.3s ease;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    width: 32px;
+     
+  }
+ 
+  .slider button:first-of-type {
+    left: 15px;
+  }
+  
+  .slider button:last-of-type {
+    right: 15px;
+  }
+
+  /*estilos de los links titulos*/
+  .menu-nav {
+    
+    position: fixed;    /* lo fija en la pantalla */
+    top: 0;             /* pegado arriba */
+    left: 0;
+    right: 0;
+    z-index: 9999;      /* un valor alto para que quede encima de todo */
+    background-color: #e9e9e9; /* mismo color de fondo para que no se vea transparente */
+    padding: 15px 50px; /* mantené el padding que tenías, o ajustalo */
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* opcional: sombra para diferenciar del contenido */
+  }
+  .usuario-saludo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;  
+  }
+  .usuario-saludo button {
+    background-color: black;
+    font-weight: 500;
+    border: 1px solid rgb(0, 0, 0);
+    color: white;
+    padding: 0.3rem 0.6rem;
+     margin: 2px;
+    cursor: pointer;
+  }
+  
+  .usuario-saludo button:hover {
+    background-color: transparent;
+    color: black;
+    transition:   0.3s ease;
+     
+  }
+  .menu-nav a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 200;
+    font-size: 1.1rem;
+    padding: 5px 10px;
+    transition: color 0.3s ease;
+     
+  }
+  .menu-nav a:hover {
+    color: #666666;
+     
+     
+  }
+  /*estilos para servicios*/
+  .servicios {
+    display: flex;
+     flex-direction: column;
+    align-items: center;    
+    text-align: center;
+    background-color: #333;
+    width: 100%;
+    margin: 20px;
+    box-sizing: border-box;
+     
+    min-height: 800px;
+    justify-content: center;
+    
+  }
+  /*estilos para el boton sandwich*/
+  .texto-sobre-imagen .menu-hamburguesa {
+    display: none;
+  }
+    /*estilos para el boton de ver servicios*/
+    .btn-ver-servicios {
+        background-color: #ffffff;
+        color: rgb(0, 0, 0);
+        padding: 12px 25px;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        width: 150px;  
+        text-decoration: none;
+        margin: auto;
+       
+      
+    }
+    /*estilos btn iniciar sesion icono*/
+    .login-link {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    
+    .login-link:hover {
+      color: #666666; /* o cualquier color que combine con tu diseño */
+    }
+    
+    .login-icon {
+      font-size: 1rem;
+    }
+    
+    /*estilos para el boton de ver servicios hover*/
+    .btn-ver-servicios:hover {
+        transition: background-color 0.3s ease;
+        background-color: #000000;
+        color: white;
+       
+        border: 1px solid white;
+    }
+  
+    .servicios-lista {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 0 20px;
+        box-sizing: border-box;
+        width: 100%;
+         min-height: 700px;
+        max-width: 1800px;
+          align-content: center;
+          background-color: #333;
+         
+        
+      }
+      
+  .contenedor-btn-verservicios{
+    display: flex;
+    flex-direction: column;
+    background-color: #212121;
+  }
+  .servicio-item h3 {
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    margin: 20px;
+  }
+  .servicio-item p {
+    color: #fff;
+     
+  }
+  .servicio-item img {
+     
+     
+       height: 500px;
+          display: block;
+      
+    object-fit: cover;  
+    
+     
+      
+    
+  }
+  .servicio-item img:hover {
+    
+    filter: sepia(0.5) saturate(0.20) brightness(0.8);
+    transition:  0.3s ease;
+
+  }
+  .servicio-item {
+    flex: 1 1 300px; /* permite que crezca y se acomode */
+    width:  100%;
+    box-sizing: border-box;
+    margin: 10px; 
+    display: flex;
+    max-width: 500px;
+    flex-direction: column;
+     
+  }
+  .texto-sobre-imagen {
+    position: absolute;
+    height: 300px;
+    top: 80px;
+    right: 60px;
+    z-index: 10; /* para que quede sobre todo */
+    color: rgb(0, 0, 0);
+    width: 600px;
+     
+     
+  }
+  .testimonios {
+    background-color: #E5DCBC;
+    padding: 40px 20px;
+    text-align: center;
+    width: 100%;
+    flex-wrap: wrap;
+    min-height: 800px;
+    
+  }
+  
+ 
+  
+  .testimonios-contenedor {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1500px;
+    margin: 0 auto;
+    background-color: #E5DCBC;
+    min-height: 700px;
+    width: 100%;
+    align-items: center;
+    
+    
+   
+  }
+  
+  .testimonio-item {
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 2px 8px rgba(245, 245, 245, 0.1);
+    width: 450px; /* ancho fijo o máximo */
+    height: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+    
+  }
+  .testimonio-item:hover {
+     
+    transition:   0.3s ease;
+    cursor: pointer;
+    background-color: #6e6d6d;
+  }
+  .fondo-negro {
+    background-color: #212121; /* negro */
+  }
+  .testimonio-item p {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #000000;
+    font-weight: 500;
+  }
+  .icono-comilla {
+    font-size: 5rem;        /* Tamaño grande */
+    color: rgb(245, 202, 154);           /* O el color que prefieras */
+    margin: 0 auto;         /* Centrado horizontal */
+  }
+  .icono-comilla:hover {
+     color: rgb(0, 0, 0);
+     transition:   0.3s ease;
+  }
+  .testimonio-item h4 {
+    font-weight: 300;
+    color: #000000;
+    
+  }
+  
+  /* Para que la tercera tarjeta que es slider tenga transición fade */
+  .slider-testimonios p,
+  .slider-testimonios h4 {
+    transition: opacity 0.5s ease-in-out;
+  }
+  
+  .texto-sobre-imagen h1 {
+    margin: 0 0 15px 0; /* espacio abajo */
+    font-size: 4rem;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 300;
+  }
+  .btn-reservar1 {
+    position: absolute;
+    background-color: #000000;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    width: 150px;
+    transition:  0.3s ease;
+    text-decoration: none;
+    right: 210px;
+    display: flex;            /* hace que el contenido sea flexbox */
+    justify-content: center;  /* centra horizontalmente */
+    align-items: center;      /* centra verticalmente */
+  }
+  
+  
+  .slider .texto-sobre-imagen .btn-reservar1:hover {
+    background-color: transparent;
+    border: 1px solid;
+    color: #000000;
+    transition: background-color 0.3s ease;
+  }
+
+
+  /*vista tablets*/
+  @media screen and (min-width: 1201px) and (max-width: 1280px) {
+    .servicio-item {
+        flex: 1 1 45%;
+        max-width: 90%;
+        
+    }
+    .servicios-lista {
+        padding: 0 10px;
+        flex-direction: column;
+        display: flex;
+        align-content: center;
+      }
+      .texto-sobre-imagen {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+        width: auto;
+        height: auto;
+        text-align: right;
+        z-index: 10;
+      }
+      
+      .texto-sobre-imagen h1 {
+        font-size: 2rem;
+        margin: 0 0 10px 0;
+      }
+      
+      .slider .texto-sobre-imagen .btn-reservar {
+        position: relative;
+        width: 110px;
+        font-size: 0.9rem;
+        top: 40px;
+      }
+      
+     
+       
+    .slider {
+        width: 100%;
+        overflow: hidden;
+        
+      }
+    
+  }
+  /* Tablets desde 768px hasta 1280px */
+  @media (min-width: 768px) and (max-width: 1280px) {
+
+    /* Slider ajustado al ancho del viewport, sin overflow */
+    .slider {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    .btn-reservar1 {
+      position: absolute;
+      background-color: #000000;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      width: 150px;
+      transition:  0.3s ease;
+      text-decoration: none;
+      right: 20px;
+      display: flex;            /* hace que el contenido sea flexbox */
+      justify-content: center;  /* centra horizontalmente */
+      align-items: center;      /* centra verticalmente */
+    }
+    /* Imagen del slider se adapta sin deformarse ni salirse */
+    .imagen-slider {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  
+    /* Texto sobre imagen: posición fija arriba a la derecha */
+    .texto-sobre-imagen {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      width: auto;
+      height: auto;
+      text-align: right;
+      z-index: 10;
+    }
+  
+    /* Tamaño de título un poco más pequeño para tablets */
+    .texto-sobre-imagen h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+  
+    /* Botón reservar justo abajo del título y alineado a la derecha */
+    .slider .texto-sobre-imagen .btn-reservar {
+      position: absolute;
+      top: 150px;
+      right: 30px;
+      width: 110px;
+      font-size: 0.9rem;
+     
+    }
+  
+    /* Servicios en columna, centrados, sin cambiar anchos visuales */
+    .servicios-lista {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+       
+    }
+  
+    /* Cada servicio ocupa el 90% de ancho máximo, con margen */
+    .servicio-item {
+      width: 90%;
+      max-width: 500px;
+      margin-bottom: 20px;
+    }
+    .btn-ver-servicios {
+      margin: 20px;
+ }
+  }
+  
+  
+  
+  
+  /*moviles*/
+  @media (max-width: 600px){
+    .menu-hamburguesa {
+        display: block;
+        position: absolute;
+        top: 160px;
+        right: 20px;
+        font-size: 2.5rem;
+        background: none;
+        border: none;
+        color: rgb(0, 0, 0);
+        z-index: 11000;
+        cursor: pointer;
+
+      }
+    .servicio-item {
+        width: 90%;
+      }
+      .slider {
+        width: 100%;
+        height: 400px;
+        overflow-x: hidden;
+      }
+      .servicios-lista {
+        flex-direction: column;
+        align-items: center;
+        flex-wrap: wrap;
+        display: flex;
+         
+      }
+      .texto-sobre-imagen {
+        display: none;
+        
+      }
+      .btn-reservar-mobile {
+        background-color: #ffffff;
+        color: rgb(0, 0, 0);
+        border: none;
+        padding: 10px 16px;
+         align-self: center;
+        cursor: pointer;
+        font-size: 0.9rem;
+        text-decoration: none;
+        
+      }
+      .menu-mobile p {
+        margin: 0;
+        font-size: 1rem;
+        color: white;
+      }
+      .menu-mobile {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        position: absolute;
+        top: 210px;
+        right: 20px;
+        background-color: rgba(0, 0, 0, 0.9);
+         padding: 7px;
+         width: 100px;
+        z-index: 999;
+
+  }
+      .btn-ver-servicios {
+        margin: 20px;
+    }
+    .inicio-container{
+      padding-top: 170px;
+    }
+ 
+  
+   
+}
+ 
+  
+  
+  
+  
+ 
+  
+  
+ 
+  
