@@ -4,21 +4,20 @@
 .inicio-container {
     display: flex;
     flex-direction: column;
-    align-items: center;      /* Centra horizontalmente */
-    justify-content: center;  /* Centra verticalmente */
-    height: 100%;            /* Altura total de la pantalla */
-    width: 100%;             /* Ancho total de la pantalla */
-    margin: 0 auto;           /* Centrar el contenedor horizontalmente si max-width está */
+    align-items: center;       
+    justify-content: center;
+    height: 100%;             
+    width: 100%;  
+    margin: 0 auto;            
     background-color: #e9e9e9;
     padding-top: 90px;
     color: rgb(0, 0, 0);
-     
-    box-sizing: border-box;   /* Para que padding no aumente el ancho total */
+    box-sizing: border-box;
   }
   .slider {
     position: relative;
-    max-width: 1500px; /* ancho máximo deseado */
-    width: 100%; /* nunca se pasa del 100% del contenedor */
+    max-width: 1500px;
+    width: 100%;
     height: 500px;
     margin: 0 auto;
     overflow: hidden;
