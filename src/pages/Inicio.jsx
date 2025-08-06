@@ -94,7 +94,6 @@ function Inicio() {
             style={{ opacity: fade ? 1 : 0, transition: 'opacity 0.5s ease-in-out' }}
           />
 
-          <div className="imagen-slider" style={{ display: 'none' }}></div>
           
           <div className="texto-sobre-imagen">   
                <h1>¿Estás lista <br />para tu <br />mejor versión?</h1>
