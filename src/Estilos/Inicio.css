@@ -1,8 +1,4 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+ 
 .inicio-container {
     display: flex;
     flex-direction: column;
@@ -19,8 +15,8 @@
   }
   .slider {
     position: relative;
-    width: 1500px; /* ancho máximo deseado */
-    max-width: 100%; /* nunca se pasa del 100% del contenedor */
+    max-width: 1500px; /* ancho máximo deseado */
+    width: 100%; /* nunca se pasa del 100% del contenedor */
     height: 500px;
     margin: 0 auto;
     overflow: hidden;
@@ -29,7 +25,9 @@
     justify-content: center;
   }
   
-  
+  .banner{
+    width: 100%;
+  }
   
   .imagen-slider {
     width: 100%;
