@@ -90,8 +90,9 @@ function Inicio() {
           <img
             src={imagenes[indiceActual]}
             alt={`Banner ${indiceActual + 1}`}
-            className="imagen-slider"
-            style={{ opacity: fade ? 1 : 0, transition: 'opacity 0.5s ease-in-out' }}
+            
+            className={`imagen-slider ${fade ? 'fade-in' : 'fade-out'}`}
+
           />
 
           <div className="texto-sobre-imagen">   

@@ -25,6 +25,15 @@
     align-items: center;
     justify-content: center;
   }
+  .fade-in {
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+  }
+  
+  .fade-out {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+  }
   
   .banner{
     width: 100%;
