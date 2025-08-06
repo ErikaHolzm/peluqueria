@@ -4,8 +4,9 @@
 .inicio-container {
     display: flex;
     flex-direction: column;
-    align-items: center;      /* Centra horizontalmente */
-    justify-content: center;  /* Centra verticalmente */
+    align-items: center;    /* Centra horizontalmente */
+    /* Centra verticalmente */
+    justify-content: center;
     height: 100%;            /* Altura total de la pantalla */
     width: 100%;             /* Ancho total de la pantalla */
     margin: 0 auto;           /* Centrar el contenedor horizontalmente si max-width está */
