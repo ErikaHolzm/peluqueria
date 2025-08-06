@@ -8,7 +8,8 @@ import Contacto from './pages/Contacto';
 import Servicios from './pages/Servicios';
 import Footer from './components/Footer';
 import Login from './pages/Login';
-import './Estilos/Inicio.css'
+import './Estilos/Navbar.css';
+
 
 function App() {
 
@@ -23,13 +24,13 @@ function App() {
   }, []);
 
   const manejarLogin = (usuario) => {
-    setUsuarioLogueado(usuario);
+    setUsuarioLogueado(usuario);   //guardamos en nombre en el estado
     localStorage.setItem('usuario', usuario); // lo guarda en el navegador
   };
 
   const manejarLogout = () => {
-    setUsuarioLogueado(null);
-    localStorage.removeItem('usuario');
+    setUsuarioLogueado(null);  //sacamos el nombre del estado
+    localStorage.removeItem('usuario'); //lo borro del navegador
   };
 
   return (
