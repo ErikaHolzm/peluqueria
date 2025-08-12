@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import '../Estilos/Reservar.css';
 import fondo from '../imagenes/servicios/reservas/foto.avif';
-
+import axios from 'axios';
 
 function Reservar() {
   const [nombre, setNombre] = useState('');
@@ -10,27 +10,38 @@ function Reservar() {
   const [hora, setHora] = useState('');
   const [servicio, setServicio] = useState('');
   const [modalAbierto, setModalAbierto] = useState(false);
+  const [email, setEmail] = useState('');
+  const [telefono, setTelefono] = useState('');
 
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
+  
     const hoy = new Date();
     const fechaSeleccionada = new Date(fecha);
-
+  
     if (fechaSeleccionada < hoy.setHours(0, 0, 0, 0)) {
-        setModalAbierto(true);
-     return;
+      setModalAbierto(true);
+      return;
     }
-
+  
     const reserva = {
       nombre,
+      email, 
       fecha,
       hora,
       servicio,
+      telefono
     };
-
-    console.log('Reserva realizada:', reserva);
-    setModalAbierto(true);
+  
+    try {
+      const response = await axios.post('http://localhost:3001/reservas', reserva);
+      console.log('Reserva guardada:', response.data);
+      setModalAbierto(true);
+    } catch (error) {
+      console.error('Error guardando la reserva:', error.response?.data || error.message);
+      alert('Error al guardar la reserva, intentá nuevamente.');
+    }
   };
 
   return (
@@ -61,6 +72,26 @@ function Reservar() {
               type="text"
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
+              required
+            />
+          </div>
+          <div className="campo-formulario">
+            <label>Telefono:</label>
+            <input
+              type="tel"
+              id='telefono'
+              name='telefono'
+              value={telefono}
+              onChange={(e) => setTelefono(e.target.value)}
+              required
+            />
+          </div>
+          <div className="campo-formulario">
+            <label>Email:</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
           </div>

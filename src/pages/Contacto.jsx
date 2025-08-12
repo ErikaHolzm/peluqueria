@@ -1,6 +1,7 @@
 import './../Estilos/Contacto.css' 
 import { useState } from 'react';
 import { Helmet } from 'react-helmet';
+import axios from 'axios';
 
 
 function Contacto() {
@@ -21,11 +22,31 @@ function Contacto() {
   };
 
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Datos enviados:', formData);
-    // acá va la lógica para enviar al backend
+  
+    try {
+      const response = await axios.post('http://localhost:3001/contacto', formData);
+      console.log('Mensaje enviado:', response.data);
+      alert('Mensaje enviado con éxito! Gracias por contactarte.');
+  
+      // Limpiar formulario
+      setFormData({
+        nombre: '',
+        apellido: '',
+        celular: '',
+        email: '',
+        mensaje: '',
+        fecha: '',
+        hora: '',
+        servicio: ''
+      });
+    } catch (error) {
+      console.error('Error enviando mensaje:', error.response?.data || error.message);
+      alert('Error al enviar el mensaje, intentá nuevamente.');
+    }
   };
+  
 
   return (
     <section className="seccion-contacto">

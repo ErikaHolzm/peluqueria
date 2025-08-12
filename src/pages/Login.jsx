@@ -1,34 +1,75 @@
 import { useState } from 'react';
 import '../Estilos/Login.css';
 import login from '../imagenes/login/login.jpg';
+import axios from 'axios';
+
+function parseJwt(token) {
+  try {
+    return JSON.parse(atob(token.split('.')[1]));
+  } catch {
+    return null;
+  }
+}
 
 function Login({ onLogin }) {
   const [modoRegistro, setModoRegistro] = useState(false);
 
-  // Estados login
-  const [usuario, setUsuario] = useState('');
+  // Login
+  const [email, setEmail] = useState('');
   const [contrasena, setContrasena] = useState('');
 
-  // Estados registro
-  const [nuevoUsuario, setNuevoUsuario] = useState('');
-  const [nuevoCelular, setNuevoCelular] = useState('');
+  // Registro
+  const [nuevoNombre, setNuevoNombre] = useState('');
+  const [nuevoEmail, setNuevoEmail] = useState('');
   const [nuevaContrasena, setNuevaContrasena] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (usuario === 'admin' && contrasena === '1234') {
-      onLogin(usuario);
-      alert('Iniciaste sesión');
-    } else {
+    try {
+      const response = await axios.post('http://localhost:3001/usuarios/login', {
+        email: email.trim(),
+        password: contrasena.trim(),
+      });
+
+      const { token } = response.data;
+
+      // Decodificar token para obtener role y otros datos
+      const decoded = parseJwt(token);
+      console.log("Token decodificado:", decoded);
+
+      // Guardar en localStorage: token y usuario decodificado (con role)
+      localStorage.setItem('usuario', JSON.stringify({ token, ...decoded }));
+
+      // Actualizar estado global con token y datos decodificados
+      onLogin({ token, ...decoded });
+
+      alert('Iniciaste sesión correctamente');
+    } catch (error) {
+      console.error('Error login:', error.response?.data || error.message);
       alert('Usuario o contraseña incorrectos');
     }
   };
 
-  const handleRegistro = (e) => {
+  const handleRegistro = async (e) => {
     e.preventDefault();
-    // Aquí podrías hacer validaciones y guardar el usuario nuevo
-    alert(`Registrado: ${nuevoUsuario}, celular: ${nuevoCelular}`);
-    setModoRegistro(false);
+
+    try {
+      await axios.post('http://localhost:3001/usuarios/register', {
+        nombre: nuevoNombre.trim(),
+        email: nuevoEmail.trim(),
+        password: nuevaContrasena.trim(),
+      });
+
+      alert('Registrado correctamente, ahora podés iniciar sesión');
+
+      setModoRegistro(false);
+      setNuevoNombre('');
+      setNuevoEmail('');
+      setNuevaContrasena('');
+    } catch (error) {
+      console.error('Error en registro:', error.response?.data || error.message);
+      alert('Error en el registro: ' + (error.response?.data?.error || error.message));
+    }
   };
 
   return (
@@ -45,32 +86,26 @@ function Login({ onLogin }) {
       }}
     >
       <div className="login-container">
-        <h2 className="titulo-auth">
-          {modoRegistro ? 'Registro' : 'Login'}
-        </h2>
-
-
+        <h2 className="titulo-auth">{modoRegistro ? 'Registro' : 'Login'}</h2>
 
         {modoRegistro ? (
           <form onSubmit={handleRegistro}>
-            <h3>Nombre de usuario</h3>
+            <h3>Nombre</h3>
             <input
               type="text"
-              placeholder="Usuario"
+              placeholder="Nombre"
               required
-              value={nuevoUsuario}
-              onChange={(e) => setNuevoUsuario(e.target.value)}
+              value={nuevoNombre}
+              onChange={(e) => setNuevoNombre(e.target.value)}
             />
-
-            <h3>Celular</h3>
+            <h3>Email</h3>
             <input
-              type="tel"
-              placeholder="Celular"
+              type="email"
+              placeholder="Email"
               required
-              value={nuevoCelular}
-              onChange={(e) => setNuevoCelular(e.target.value)}
+              value={nuevoEmail}
+              onChange={(e) => setNuevoEmail(e.target.value)}
             />
-
             <h3>Crear contraseña</h3>
             <input
               type="password"
@@ -79,20 +114,18 @@ function Login({ onLogin }) {
               value={nuevaContrasena}
               onChange={(e) => setNuevaContrasena(e.target.value)}
             />
-
             <button type="submit">Registrarse</button>
           </form>
         ) : (
           <form onSubmit={handleSubmit}>
-            <h3>Nombre</h3>
+            <h3>Email</h3>
             <input
-              type="text"
-              placeholder="Usuario"
+              type="email"
+              placeholder="Email"
               required
-              value={usuario}
-              onChange={(e) => setUsuario(e.target.value)}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
-
             <h3>Contraseña</h3>
             <input
               type="password"
@@ -101,7 +134,6 @@ function Login({ onLogin }) {
               value={contrasena}
               onChange={(e) => setContrasena(e.target.value)}
             />
-
             <button type="submit">Ingresar</button>
           </form>
         )}
@@ -112,10 +144,9 @@ function Login({ onLogin }) {
             type="button"
             className="boton-switch-login"
             onClick={() => setModoRegistro(!modoRegistro)}
-            >
+          >
             {modoRegistro ? 'Iniciá sesión' : 'Registrate'}
           </button>
-
         </p>
       </div>
     </div>
@@ -123,6 +154,3 @@ function Login({ onLogin }) {
 }
 
 export default Login;
-
-
-  

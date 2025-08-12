@@ -41,6 +41,7 @@
     color: #000;
     border-bottom: 1px solid #ccc;
     padding-bottom: 0.5rem;
+    text-align: left;
   }
   
   .detalle-servicio {

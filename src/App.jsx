@@ -9,7 +9,7 @@ import Servicios from './pages/Servicios';
 import Footer from './components/Footer';
 import Login from './pages/Login';
 import './Estilos/Navbar.css';
-
+import UsuariosLista from './pages/UsuariosLista';
 
 function App() {
 
@@ -19,14 +19,16 @@ function App() {
   useEffect(() => {
     const usuarioGuardado = localStorage.getItem('usuario');
     if (usuarioGuardado) {
-      setUsuarioLogueado(usuarioGuardado);
+      setUsuarioLogueado(JSON.parse(usuarioGuardado));
     }
   }, []);
+  
 
   const manejarLogin = (usuario) => {
-    setUsuarioLogueado(usuario);   //guardamos en nombre en el estado
-    localStorage.setItem('usuario', usuario); // lo guarda en el navegador
+    setUsuarioLogueado(usuario); 
+    localStorage.setItem('usuario', JSON.stringify(usuario)); 
   };
+  
 
   const manejarLogout = () => {
     setUsuarioLogueado(null);  //sacamos el nombre del estado
@@ -42,6 +44,12 @@ function App() {
         <Link to="/servicios">Servicios</Link>
         <Link to="/contacto">Contacto</Link>
          
+
+          {/* Si el usuario es admin, mostrar enlace a panel */}
+          {usuarioLogueado?.role === 'admin' && (
+            <Link to="/admin/usuarios">Panel Admin</Link>
+          )}
+
          {/*Si no hay usuario logueado se muestra el boton iniciar sesion*/}
         {!usuarioLogueado && (
           <Link to="/login" className="login-link">
@@ -51,7 +59,7 @@ function App() {
         {/*Si hay usuario logueado se muestra el boton cerrar sesion*/}
         {usuarioLogueado && (
           <div className="usuario-saludo">
-            <span className="saludo">Hola, {usuarioLogueado}!</span>
+            <span className="saludo">Hola, {usuarioLogueado.email}!</span>
             <button onClick={manejarLogout} className="btn-logout">Cerrar sesión</button>
           </div>
         )}
@@ -65,6 +73,8 @@ function App() {
         <Route path="/servicios" element={<Servicios />} />
         <Route path="/contacto" element={<Contacto />} />
         <Route path="/login" element={<Login onLogin={manejarLogin} />} />
+
+        <Route path="/admin/usuarios" element={<UsuariosLista />} />
 
       </Routes>
 

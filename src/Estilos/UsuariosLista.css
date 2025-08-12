@@ -1,0 +1,160 @@
+.usuarios-lista-container {
+    max-width: 700px;
+    margin: 120px auto 40px auto; /* suficiente margen arriba y abajo */
+    padding: 25px 20px;
+    background-color: #e2e2e2;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    color: rgb(0, 0, 0);
+    box-sizing: border-box;
+    min-height: auto;
+  }
+  
+  h2 {
+    text-align: center;
+    font-weight: 200;
+    font-size: 2rem;
+    margin-bottom: 30px;
+     
+  }
+  
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    width: 100%;
+  }
+  
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(77, 77, 77, 0.3);
+    flex-wrap: wrap;
+  }
+  
+  li div.info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 65%; 
+    overflow-wrap: break-word;
+  }
+  
+  li div.info strong {
+    font-size: 1.1rem;
+     
+  }
+  
+  li div.info span {
+    font-size: 1rem;
+    opacity: 0.85;
+  }
+  
+  button {
+    padding: 8px 18px;
+    background-color: #000000;
+    border: none;
+    color: white;
+    
+    cursor: pointer;
+    font-size: 1rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: transparent;
+    color: #000000;
+    border: 1px solid black;
+  }
+  
+  /* Tablets y pantallas medianas */
+  @media (min-width: 600px) and (max-width: 1024px) {
+    .usuarios-lista-container {
+      margin-top: 100px;
+      padding: 30px 25px;
+    }
+    li button.btn-editar {
+        width: 100%;
+      }
+    li {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 16px 0;
+    }
+  
+    button {
+      margin-top: 20px;
+      align-self: flex-start;
+      width: auto;
+      
+    }
+  
+    li div.info {
+      max-width: 100%;
+    }
+  }
+  /* Móviles pequeños */
+@media (max-width: 600px) {
+    .usuarios-lista-container {
+      margin-top: 200px;
+      padding: 20px 50px;
+      min-height: 80vh;
+    }
+  
+    ul {
+      max-width: 100%;
+      padding: 0 10px;
+    }
+  
+    li {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 12px 0;
+    }
+  
+    li div.info {
+      max-width: 100%;
+      margin-bottom: 10px;
+    }
+  
+    button {
+      font-size: 1rem;
+      margin-top: 10px;
+      align-self: stretch;
+    }
+  
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 25px;
+    }
+  }
+  
+@media (min-width: 768px) and (max-width: 1366px) {
+    .usuarios-lista-container {
+      margin-top: 120px; 
+      padding: 30px 25px;
+    }
+  
+    li {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 16px 0;
+    }
+  
+    li button.btn-editar {
+      width: 100%;
+      margin-top: 20px;
+      align-self: flex-start;
+    }
+  
+    li div.info {
+      max-width: 100%;
+    }
+  }
+  
+  
+  
+  
