@@ -444,19 +444,7 @@
   
   /*moviles*/
   @media (max-width: 600px){
-    .menu-hamburguesa {
-        display: block;
-        position: absolute;
-        top: 160px;
-        right: 20px;
-        font-size: 2.5rem;
-        background: none;
-        border: none;
-        color: rgb(0, 0, 0);
-        z-index: 11000;
-        cursor: pointer;
-
-      }
+   
     .servicio-item {
         width: 90%;
       }
@@ -476,36 +464,8 @@
         display: none;
         
       }
-      .btn-reservar-mobile {
-        background-color: #000000;
-        color: rgb(255, 255, 255);
-        border: none;
-        padding: 10px 16px;
-         align-self: center;
-        cursor: pointer;
-        font-size: 0.9rem;
-        text-decoration: none;
-        
-      }
-      .menu-mobile p {
-        margin: 0;
-        font-size: 1rem;
-        color: white;
-      }
-      .menu-mobile {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 10px;
-        position: absolute;
-        top: 210px;
-        right: 20px;
-        background-color: rgba(0, 0, 0, 0.9);
-         padding: 7px;
-         width: 100px;
-        z-index: 999;
-
-  }
+      
+      
       .btn-ver-servicios {
         margin: 20px;
     }

@@ -17,8 +17,7 @@ import { useState, useEffect } from 'react';
 
 function Inicio() {
   const [indiceTestimonio, setIndiceTestimonio] = useState(0);
-  const [menuAbierto, setMenuAbierto] = useState(false);
-  const [isMobile, setEsMobile] = useState(window.innerWidth <= 600);
+  
 
   const imagenes = [banner1, banner2, banner3];
   const [indiceActual, setIndiceActual] = useState(0);
@@ -65,13 +64,7 @@ function Inicio() {
   }, [testimonios.length]);
 
 
-  useEffect(() => {
-    function handleResize() {
-      setEsMobile(window.innerWidth <= 600);
-    }
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  
   
 
   return (
@@ -109,24 +102,7 @@ function Inicio() {
           <button onClick={siguiente}><FaChevronRight /></button>
         </div>
       </section>
-        {/* Mostrar botón hamburguesa SOLO en móvil */}
-        {isMobile && (
-          <>
-            <button className="menu-hamburguesa" onClick={() => setMenuAbierto(!menuAbierto)}>
-                ☰
-              </button>
-
-            {menuAbierto && (
-                <div className="menu-mobile">
-                <p>Haz el cambio de look!</p>
-                <Link to="/reservar" className="btn-reservar-mobile">
-                  Reservar
-                </Link>           
-                  
-               </div>
-             )}
-            </>
-          )}
+        
 
        {/* Servicios */}
       <section className="servicios">
