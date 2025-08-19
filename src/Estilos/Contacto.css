@@ -257,9 +257,18 @@
     height: 40px;
     
   }
-   
+  .boton-contacto {
+     width: 100%;
+    max-width: 500px; 
+  }
 }
 
+@media (min-width: 601px) and (max-width: 1024px) {
+  .boton-contacto {
+    width: 100%; 
+    
+  }
+}
 
 
   
