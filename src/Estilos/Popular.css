@@ -67,7 +67,6 @@
   }
   
   .imagen-servicio-popular:hover {
-  
     filter: brightness(70%) contrast(110%);
     transition: all 0.3s ease;
   }
