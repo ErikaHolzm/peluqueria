@@ -1,0 +1,102 @@
+.reservas-admin {
+  max-width: 760px;
+  margin: 120px auto 40px;
+  padding: 25px 20px;
+  background-color: #f2f2f2;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+}
+
+.reservas-admin h2 {
+  text-align: center;
+  font-weight: 200;
+  font-size: 2rem;
+  margin: 0 0 8px;
+}
+
+.reservas-admin-resumen {
+  text-align: center;
+  color: #555;
+  margin: 0 0 24px;
+}
+
+.reservas-admin-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reserva-admin {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 8px;
+  border-bottom: 1px solid rgba(77, 77, 77, 0.25);
+}
+
+.reserva-admin-cuando {
+  display: flex;
+  flex-direction: column;
+}
+
+/* "mar 15/12" -> "Mar 15/12" */
+.reserva-admin-cuando strong {
+  text-transform: capitalize;
+}
+
+.reserva-admin-cuando span {
+  color: #555;
+}
+
+.reserva-admin-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.reserva-admin-contacto {
+  color: #666;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.reserva-admin-cancelar {
+  padding: 8px 14px;
+  background: #fff;
+  color: #b42318;
+  border: 1px solid #b42318;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.reserva-admin-cancelar:hover {
+  background: #b42318;
+  color: #fff;
+}
+
+.reservas-admin-estado {
+  margin: 140px auto;
+  text-align: center;
+}
+
+.reservas-admin-error {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .reservas-admin {
+    margin: 200px 12px 40px;
+  }
+
+  .reserva-admin {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .reserva-admin-cuando {
+    flex-direction: row;
+    gap: 8px;
+  }
+}

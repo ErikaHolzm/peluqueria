@@ -1,46 +1,66 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import '../Estilos/Reservar.css';
 import fondo from '../imagenes/servicios/reservas/foto.avif';
 import axios from 'axios';
+
+// Fecha de hoy en formato "2026-12-20", para no permitir elegir días pasados en el calendario
+const hoy = () => new Date().toLocaleDateString('en-CA');
 
 function Reservar() {
   const [nombre, setNombre] = useState('');
   const [fecha, setFecha] = useState('');
   const [hora, setHora] = useState('');
   const [servicio, setServicio] = useState('');
-  const [modalAbierto, setModalAbierto] = useState(false);
   const [email, setEmail] = useState('');
   const [telefono, setTelefono] = useState('');
+  // Resultado que muestra el cartel: { exito: true } o { exito: false, mensaje }
+  const [resultado, setResultado] = useState(null);
+  const [horarios, setHorarios] = useState([]);
+  const [ocupados, setOcupados] = useState([]);
+  const [enviando, setEnviando] = useState(false);
 
+  // Al elegir una fecha se piden los horarios ocupados de ese día, para no ofrecerlos
+  useEffect(() => {
+    setHora('');
+    if (!fecha) return;
+    axios
+      .get('/reservas/horarios', { params: { fecha } })
+      .then((res) => {
+        setHorarios(res.data.horarios);
+        setOcupados(res.data.ocupados);
+      })
+      .catch(() => {
+        setHorarios([]);
+        setOcupados([]);
+      });
+  }, [fecha]);
+
+  const esDomingo = fecha && new Date(`${fecha}T12:00:00`).getDay() === 0;
+  const ahora = new Date().toTimeString().slice(0, 5);
+  const yaPaso = (h) => fecha === hoy() && h <= ahora;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-  
-    const hoy = new Date();
-    const fechaSeleccionada = new Date(fecha);
-  
-    if (fechaSeleccionada < hoy.setHours(0, 0, 0, 0)) {
-      setModalAbierto(true);
-      return;
-    }
-  
-    const reserva = {
-      nombre,
-      email, 
-      fecha,
-      hora,
-      servicio,
-      telefono
-    };
-  
+    setEnviando(true);
+
     try {
-      const response = await axios.post('http://localhost:3001/reservas', reserva);
-      console.log('Reserva guardada:', response.data);
-      setModalAbierto(true);
+      await axios.post('/reservas', { nombre, email, fecha, hora, servicio, telefono });
+      setResultado({ exito: true });
+      setNombre('');
+      setEmail('');
+      setTelefono('');
+      setFecha('');
+      setServicio('');
     } catch (error) {
-      console.error('Error guardando la reserva:', error.response?.data || error.message);
-      alert('Error al guardar la reserva, intentá nuevamente.');
+      // Antes, con una fecha pasada se mostraba "¡Reserva realizada con éxito!" aunque no se guardaba nada.
+      // Ahora se muestra el motivo real que devuelve el servidor.
+      setResultado({
+        exito: false,
+        mensaje: error.response?.data?.error || 'No se pudo guardar la reserva, intentá nuevamente.',
+      });
+    } finally {
+      setEnviando(false);
     }
   };
 
@@ -101,19 +121,31 @@ function Reservar() {
             <input
               type="date"
               value={fecha}
+              min={hoy()}
               onChange={(e) => setFecha(e.target.value)}
               required
             />
+            {esDomingo && <small className="aviso-campo">Los domingos el local está cerrado.</small>}
           </div>
 
           <div className="campo-formulario">
             <label>Hora:</label>
-            <input
-              type="time"
+            <select
               value={hora}
               onChange={(e) => setHora(e.target.value)}
+              disabled={!fecha || esDomingo}
               required
-            />
+            >
+              <option value="">{fecha ? 'Seleccionar...' : 'Elegí primero la fecha'}</option>
+              {horarios.map((h) => {
+                const ocupado = ocupados.includes(h);
+                return (
+                  <option key={h} value={h} disabled={ocupado || yaPaso(h)}>
+                    {h}{ocupado ? ' (ocupado)' : ''}
+                  </option>
+                );
+              })}
+            </select>
           </div>
 
           <div className="campo-formulario">
@@ -130,18 +162,29 @@ function Reservar() {
             </select>
           </div>
 
-          <button type="submit" className="boton-reservar">Reservar</button>
+          <button type="submit" className="boton-reservar" disabled={enviando || esDomingo}>
+            {enviando ? 'Reservando...' : 'Reservar'}
+          </button>
         </form>
 
-        {modalAbierto && (
+        {resultado && (
           <div className="modal-fondo">
             <div className="modal-contenido">
-              <h3>¡Reserva realizada con éxito!</h3>
-              <div className='contenedor-parrafos'>
-                <p>La dirección de la peluquería es:</p>
-                <p><strong>Calle Falsa 123, Maldonado</strong></p>
-              </div>
-              <button onClick={() => setModalAbierto(false)}>Cerrar</button>
+              {resultado.exito ? (
+                <>
+                  <h3>¡Reserva realizada con éxito!</h3>
+                  <div className='contenedor-parrafos'>
+                    <p>La dirección de la peluquería es:</p>
+                    <p><strong>Calle Falsa 123, Maldonado</strong></p>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h3>No se pudo reservar</h3>
+                  <p>{resultado.mensaje}</p>
+                </>
+              )}
+              <button onClick={() => setResultado(null)}>Cerrar</button>
             </div>
           </div>
         )}

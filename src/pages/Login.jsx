@@ -2,6 +2,13 @@ import { useState } from 'react';
 import '../Estilos/Login.css';
 import login from '../imagenes/login/login.jpg';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
+
+// Cuentas de prueba de la demo pública
+const CUENTAS_DEMO = [
+  { rol: 'Administrador', email: 'admin.demo@example.com', password: 'AdminDemo-2026' },
+  { rol: 'Cliente', email: 'cliente.demo@example.com', password: 'ClienteDemo-2026' },
+];
 
 function parseJwt(token) {
   try {
@@ -13,6 +20,7 @@ function parseJwt(token) {
 
 function Login({ onLogin }) {
   const [modoRegistro, setModoRegistro] = useState(false);
+  const navigate = useNavigate();
 
   // Login
   const [email, setEmail] = useState('');
@@ -23,38 +31,37 @@ function Login({ onLogin }) {
   const [nuevoEmail, setNuevoEmail] = useState('');
   const [nuevaContrasena, setNuevaContrasena] = useState('');
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const iniciarSesion = async (emailLogin, passwordLogin) => {
     try {
-      const response = await axios.post('http://localhost:3001/usuarios/login', {
-        email: email.trim(),
-        password: contrasena.trim(),
+      const response = await axios.post('/usuarios/login', {
+        email: emailLogin.trim(),
+        password: passwordLogin.trim(),
       });
 
       const { token } = response.data;
-
       // Decodificar token para obtener role y otros datos
       const decoded = parseJwt(token);
-      console.log("Token decodificado:", decoded);
 
-      // Guardar en localStorage: token y usuario decodificado (con role)
       localStorage.setItem('usuario', JSON.stringify({ token, ...decoded }));
-
-      // Actualizar estado global con token y datos decodificados
       onLogin({ token, ...decoded });
 
-      alert('Iniciaste sesión correctamente');
+      // Antes se quedaba en la pantalla de login con un alert; ahora lleva a donde corresponde
+      navigate(decoded?.role === 'admin' ? '/admin/reservas' : '/reservar');
     } catch (error) {
-      console.error('Error login:', error.response?.data || error.message);
-      alert('Usuario o contraseña incorrectos');
+      alert(error.response?.data?.error || 'No se pudo iniciar sesión');
     }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    iniciarSesion(email, contrasena);
   };
 
   const handleRegistro = async (e) => {
     e.preventDefault();
 
     try {
-      await axios.post('http://localhost:3001/usuarios/register', {
+      await axios.post('/usuarios/register', {
         nombre: nuevoNombre.trim(),
         email: nuevoEmail.trim(),
         password: nuevaContrasena.trim(),
@@ -136,6 +143,17 @@ function Login({ onLogin }) {
             />
             <button type="submit">Ingresar</button>
           </form>
+        )}
+
+        {!modoRegistro && (
+          <div className="login-demo">
+            <p>Probar la demo como:</p>
+            {CUENTAS_DEMO.map((c) => (
+              <button key={c.email} type="button" onClick={() => iniciarSesion(c.email, c.password)}>
+                {c.rol}
+              </button>
+            ))}
+          </div>
         )}
 
         <p style={{ marginTop: '1rem' }}>

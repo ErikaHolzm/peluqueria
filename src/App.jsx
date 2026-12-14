@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 import Login from './pages/Login';
 import './Estilos/Navbar.css';
 import UsuariosLista from './pages/UsuariosLista';
+import ReservasAdmin from './pages/ReservasAdmin';
 
 function App() {
 
@@ -47,7 +48,10 @@ function App() {
 
           {/* Si el usuario es admin, mostrar enlace a panel */}
           {usuarioLogueado?.role === 'admin' && (
-            <Link to="/admin/usuarios">Panel Admin</Link>
+            <>
+              <Link to="/admin/reservas">Reservas</Link>
+              <Link to="/admin/usuarios">Usuarios</Link>
+            </>
           )}
 
          {/*Si no hay usuario logueado se muestra el boton iniciar sesion*/}
@@ -59,7 +63,7 @@ function App() {
         {/*Si hay usuario logueado se muestra el boton cerrar sesion*/}
         {usuarioLogueado && (
           <div className="usuario-saludo">
-            <span className="saludo">Hola, {usuarioLogueado.email}!</span>
+            <span className="saludo">Hola, {usuarioLogueado.nombre?.split(' ')[0] || usuarioLogueado.email}!</span>
             <button onClick={manejarLogout} className="btn-logout">Cerrar sesión</button>
           </div>
         )}
@@ -75,6 +79,7 @@ function App() {
         <Route path="/login" element={<Login onLogin={manejarLogin} />} />
 
         <Route path="/admin/usuarios" element={<UsuariosLista />} />
+        <Route path="/admin/reservas" element={<ReservasAdmin />} />
 
       </Routes>
 

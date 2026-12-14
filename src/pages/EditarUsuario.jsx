@@ -16,7 +16,7 @@ function EditarUsuario({ usuario, token, onCerrar, onActualizar }) {
 
     try {
         const res = await axios.put(
-            `http://localhost:3001/usuarios/${usuario.id}`, 
+            `/usuarios/${usuario.id}`, 
             { nombre, email, role },
             { headers: { Authorization: `Bearer ${token}` } }
           );

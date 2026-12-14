@@ -131,3 +131,19 @@
     }
   }
   
+/* Acceso rápido a la demo */
+.login-demo {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.login-demo p {
+  width: 100%;
+  margin: 0 0 0.3rem;
+}

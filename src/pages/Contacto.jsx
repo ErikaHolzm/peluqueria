@@ -26,7 +26,7 @@ function Contacto() {
     e.preventDefault();
   
     try {
-      const response = await axios.post('http://localhost:3001/contacto', formData);
+      const response = await axios.post('/contacto', formData);
       console.log('Mensaje enviado:', response.data);
       alert('Mensaje enviado con éxito! Gracias por contactarte.');
   

@@ -20,7 +20,7 @@ function UsuariosLista() {
       return;
     }
     setCargando(true);
-    axios.get('http://localhost:3001/usuarios/', {
+    axios.get('/usuarios/', {
       headers: { Authorization: `Bearer ${token}` }
     })
     .then(res => {
