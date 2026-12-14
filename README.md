@@ -6,18 +6,15 @@ Sitio de una peluquería con reserva de turnos en línea y panel de administraci
 
 ## Probar la demo
 
-Reservar no pide cuenta. Para el panel, en la pantalla de login hay botones para entrar directo:
-
-| Rol | Email | Contraseña |
-| --- | --- | --- |
-| Administrador | `admin.demo@example.com` | `AdminDemo-2026` |
-| Cliente | `cliente.demo@example.com` | `ClienteDemo-2026` |
+Reservar no pide cuenta. Para el panel, entrá por **«Acceso del personal»** (al pie de la página) y tocá «Entrar como administrador de prueba», o usá `admin.demo@example.com` / `AdminDemo-2026`.
 
 ## Qué hace
 
 - **Reservar turno:** el formulario solo ofrece días desde hoy y los turnos libres de ese día (cada 30 minutos, de 9:00 a 18:00); los ocupados aparecen deshabilitados y los domingos se avisa que el local está cerrado.
-- **Panel de administración:** reservas activas ordenadas por fecha, con opción de cancelarlas, y lista de usuarios con edición de datos y rol.
-- **Login y registro** con JWT; páginas de servicios, quiénes somos y contacto con mapa.
+- **Los clientes reservan sin cuenta.** Las cuentas son solo para el personal del salón y las crea un administrador desde «Equipo».
+- **Panel del personal:** reservas activas ordenadas por fecha, con opción de cancelarlas. Las que entraron desde la última visita se marcan como «Nueva» y el menú muestra cuántas hay.
+- **Equipo (solo administrador):** lista del personal, alta de cuentas con rol (personal o administrador) y edición.
+- Login con JWT; páginas de servicios, nosotros y contacto con mapa.
 - Diseño responsive renovado: tipografías Cormorant Garamond e Inter, slider con fundido y pausa al pasar el mouse, menú desplegable en el celular.
 
 ## Tecnologías

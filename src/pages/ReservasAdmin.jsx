@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import '../Estilos/ReservasAdmin.css';
+import { marcarReservasVistas, ultimaReservaVista } from '../datos/reservasVistas';
 
 // "2026-12-15" -> "mar 15/12"
 const formatearFecha = (fecha) =>
@@ -10,6 +11,8 @@ function ReservasAdmin() {
   const [reservas, setReservas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
+  // Reservas que entraron desde la última vez que el administrador abrió esta pantalla
+  const [nuevas, setNuevas] = useState(new Set());
 
   const usuarioGuardado = localStorage.getItem('usuario');
   const token = usuarioGuardado ? JSON.parse(usuarioGuardado).token : null;
@@ -17,13 +20,18 @@ function ReservasAdmin() {
 
   useEffect(() => {
     if (!token) {
-      setError('Iniciá sesión como administrador para ver las reservas.');
+      setError('Iniciá sesión con tu cuenta del salón para ver las reservas.');
       setCargando(false);
       return;
     }
     axios
       .get('/reservas', { headers: { Authorization: `Bearer ${token}` } })
-      .then((res) => setReservas(res.data))
+      .then((res) => {
+        const ultima = ultimaReservaVista();
+        setNuevas(new Set(res.data.filter((r) => r.id > ultima).map((r) => r.id)));
+        setReservas(res.data);
+        marcarReservasVistas(res.data);
+      })
       .catch((err) => setError(err.response?.data?.error || 'Error al obtener las reservas'))
       .finally(() => setCargando(false));
   }, [token]);
@@ -46,17 +54,21 @@ function ReservasAdmin() {
       <h2>Reservas</h2>
       <p className="reservas-admin-resumen">
         {reservas.length === 0 ? 'No hay reservas activas.' : `${reservas.length} reservas activas, de la más próxima a la más lejana.`}
+        {nuevas.size > 0 && <strong className="reservas-admin-nuevas"> {nuevas.size === 1 ? '1 nueva' : `${nuevas.size} nuevas`} desde tu última visita.</strong>}
       </p>
 
       <ul className="reservas-admin-lista">
         {reservas.map((r) => (
-          <li key={r.id} className="reserva-admin">
+          <li key={r.id} className={`reserva-admin${nuevas.has(r.id) ? ' es-nueva' : ''}`}>
             <div className="reserva-admin-cuando">
               <strong>{formatearFecha(r.fecha)}</strong>
               <span>{r.hora} h</span>
             </div>
             <div className="reserva-admin-datos">
-              <strong>{r.nombre}</strong>
+              <strong>
+                {r.nombre}
+                {nuevas.has(r.id) && <span className="etiqueta-nueva">Nueva</span>}
+              </strong>
               <span>{r.servicio}</span>
               <span className="reserva-admin-contacto">{r.telefono} · {r.email}</span>
             </div>

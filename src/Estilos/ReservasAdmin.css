@@ -111,3 +111,28 @@
     justify-self: start;
   }
 }
+
+/* Reservas nuevas desde la última visita */
+.reservas-admin-nuevas {
+  color: var(--acento-oscuro);
+}
+
+.reserva-admin.es-nueva {
+  background: #fbf5ee;
+  margin: 0 -0.75rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  border-radius: 10px;
+}
+
+.reserva-admin-datos .etiqueta-nueva {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--acento);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: middle;
+}

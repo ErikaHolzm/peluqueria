@@ -39,6 +39,7 @@ function Footer() {
           <p><Link to="/servicios">Servicios</Link></p>
           <p><Link to="/acercade">Nosotros</Link></p>
           <p><Link to="/reservar">Reservar turno</Link></p>
+          <p><Link to="/login">Acceso del personal</Link></p>
         </div>
       </div>
 

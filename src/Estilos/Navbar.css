@@ -154,3 +154,19 @@
     text-align: center;
   }
 }
+
+/* Contador de reservas nuevas (solo administrador) */
+.nav-contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 0.35rem;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: 1px;
+}

@@ -62,3 +62,85 @@
     padding: 1.25rem;
   }
 }
+
+.usuarios-ayuda {
+  margin: -1rem 0 1.25rem;
+  color: var(--texto-suave);
+}
+
+.usuarios-lista-container li .info {
+  flex: 1;
+}
+
+.usuarios-rol {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--fondo-alt);
+  color: var(--texto-suave);
+}
+
+.usuarios-rol.rol-admin {
+  background: #f3e6da;
+  color: var(--acento-oscuro);
+}
+
+.usuarios-nuevo {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--borde);
+}
+
+.usuarios-nuevo h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.usuarios-nuevo-campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.usuarios-nuevo small {
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+}
+
+.usuarios-mensaje {
+  margin: 0 0 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.usuarios-mensaje.exito {
+  background: #e7f6ee;
+  color: var(--exito);
+}
+
+.usuarios-mensaje.error {
+  background: #fdecea;
+  color: var(--error);
+}
+
+.usuarios-estado {
+  margin: 5rem auto;
+  text-align: center;
+}
+
+.usuarios-error {
+  color: var(--error);
+}
+
+@media (max-width: 600px) {
+  .usuarios-nuevo-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .usuarios-lista-container li {
+    flex-wrap: wrap;
+  }
+}

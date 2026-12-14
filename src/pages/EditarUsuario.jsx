@@ -59,8 +59,8 @@ function EditarUsuario({ usuario, token, onCerrar, onActualizar }) {
           required 
           className="select-role"
         >
-          <option value="user">Usuario</option>
-          <option value="admin">Admin</option>
+          <option value="user">Personal</option>
+          <option value="admin">Administrador</option>
         </select>
 
         <button type="submit" disabled={guardando} className="btn-guardar">
