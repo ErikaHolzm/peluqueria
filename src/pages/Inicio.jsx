@@ -13,8 +13,8 @@ import fotoPopular from '../imagenes/popular/fotopopular.avif';
 import { SERVICIOS, formatearPrecio } from '../datos/servicios';
 
 const SLIDES = [
-  { imagen: banner1, titulo: 'Tu mejor versión empieza acá', texto: 'Cortes, color y peinados con un equipo que te escucha.' },
-  { imagen: banner2, titulo: 'Color que se ve natural', texto: 'Coloración, luces y balayage con productos profesionales.' },
+  { imagen: banner2, titulo: 'Tu mejor versión empieza acá', texto: 'Cortes, color y peinados con un equipo que te escucha.' },
+  { imagen: banner1, titulo: 'Pelo sano y con brillo', texto: 'Cortes, brushing y tratamientos con productos profesionales.' },
   { imagen: banner3, titulo: 'Listas para tu gran día', texto: 'Peinados para eventos y novias, con prueba previa.' },
 ];
 
