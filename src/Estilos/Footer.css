@@ -1,231 +1,100 @@
- 
-  
 .footer {
-    background-color: #2f2f2f;
-    color: #f0f0f0;
-    padding: 1.5rem 0;
-    font-size: 1rem;
-    min-height: 500px;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    
-  }
-  
-  .footer-contenido {
-    display: flex;
-    justify-content: space-between; 
-    flex-wrap: wrap;
-    padding: 2rem 1rem;
-    background-color: #2f2f2f;
-    color: white;
-    width: 100%;
-    max-width: 1500px; 
-    margin: 0 auto; 
-  }
-  .footer-label {
-    font-weight: bold;
-    margin-bottom: 0.5rem;
-  }
-  
-  
- 
-  .footer-left {
-    flex: 1;
-    max-width: 300px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 0.5rem;
-    background-color: #2f2f2f;
-  }
-  .footer-titulo {
-    margin: 0;
-    font-weight: 200;
-    font-size: 3rem;
-    
+  background: var(--oscuro);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 4rem 1.5rem 2rem;
+}
 
+.footer-grilla {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.footer-logo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.footer-logo span {
+  color: #c8a27a;
+}
+
+.footer-texto {
+  margin: 0.75rem 0 1.25rem;
+  max-width: 260px;
+  font-size: 0.93rem;
+}
+
+.footer-redes {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.footer-redes a {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-redes a:hover {
+  background: #fff;
+  color: var(--oscuro);
+}
+
+.footer-titulo {
+  font-family: var(--fuente-texto);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.footer p {
+  font-size: 0.93rem;
+}
+
+.footer-grilla p {
+  margin: 0 0 0.45rem;
+}
+
+.footer-grilla a:not(.footer-logo) {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-grilla a:not(.footer-logo):hover {
+  color: #fff;
+}
+
+.footer-copy {
+  max-width: 1120px;
+  margin: 3rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 860px) {
+  .footer-grilla {
+    grid-template-columns: 1fr 1fr;
   }
-  .footer-textos .contacto-link {
-     
-    text-decoration: none;
-  }
-  
-  .footer-textos .contacto-link:hover {
-    color: white;
-    text-decoration: none;
-  }
-  .footer-textos {
-    display: flex;
-    flex-direction: column;
+}
+
+@media (max-width: 520px) {
+  .footer-grilla {
+    grid-template-columns: 1fr;
     gap: 2rem;
-    padding: 5px;
-     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-     
   }
-  .redes-sociales {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100px;
-    height: 200px;
-    background-color: #2f2f2f;
-    flex-direction: column;
-  }
-  .footer-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    flex: 1;
-  }
-  .redes-sociales a {
-     
-    font-size: 2rem;
-    transition: color 0.3s;
-  }
-  
-  .footer-legales{
-    margin-top: 200px;  
-    display: flex;
-    gap: 1rem;
-  }
-  
-  
-  .footer-copy {
-    margin: 0;
-    color: #ccc;
-    color: white;
-  }
-  .footer-right {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 1rem;
-    background-color: #2f2f2f;
-    color: white;
-    flex: 1;
-    max-width: 700px;
-    box-sizing: border-box;
-  }
-  .footer-contenido > p,
-  .footer-contenido > div p {
-    margin: 0.3rem 0;
-  }
-  
-  .footer-contenido a {
-    color: #ccc;
-    text-decoration: underline;
-    transition: color 0.3s ease;
-  }
-  
-  .footer-contenido a:hover {
-    color: #fff;
-    text-decoration: none;
-  }
-  
-  /* Estilos base ya los tienes */
-
-/* Media query para tablets (por ejemplo hasta 768px) */
-@media (max-width: 768px) {
-    .footer-contenido {
-      flex-direction: column;
-      padding: 1rem;
-      max-width: 100%;
-    }
-  
-    .footer-left,
-    .footer-right {
-      max-width: 100%;
-      flex: none;
-      padding: 0.5rem 0;
-    }
-  
-    .redes-sociales {
-      width: 100%;
-      height: auto;
-      flex-direction: row;
-      justify-content: flex-start;
-      gap: 1rem;
-    }
-  
-    .footer-legales {
-      margin-top: 1rem;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-  
-    .footer-titulo {
-      font-size: 2rem; /* Más pequeño en pantallas chicas */
-    }
-  }
-  
-  @media (max-width: 768px) {
-    .footer-contenido {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 1rem;
-      gap: 2rem; /* Espacio entre bloques */
-    }
-  
-    .footer-left,
-    .footer-right {
-      max-width: 100%;
-      width: 100%;
-      flex: none;
-      padding: 0.5rem 0;
-    }
-  
-    .footer-right {
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-  
-    .redes-sociales {
-      width: 100%;
-      flex-direction: row;
-      justify-content: space-around;
-      height: auto;
-      gap: 1rem;
-    }
-  
-    .footer-legales {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.5rem;
-      margin-top: 2rem;
-    }
-  
-    .footer-titulo {
-      font-size: 2rem;
-      line-height: 1.2;
-    }
-  
-    .footer-textos {
-      gap: 1rem;
-      padding: 0;
-    }
-  
-    .footer-copy {
-      font-size: 0.9rem;
-    }
-  }
-  
-  @media (max-width: 480px) {
-    .footer-contenido {
-      padding: 0.5rem;
-      gap: 1.5rem;
-    }
-  
-    .footer-titulo {
-      font-size: 1.5rem;
-    }
-  
-    .footer-textos {
-      font-size: 0.95rem;
-    }
-  
-    .footer-copy {
-      font-size: 0.8rem;
-    }
-  }
-  
+}

@@ -1,71 +1,76 @@
-* {
-    box-sizing: border-box;
-    
-  }
-  body{
-    background-color: #e9e9e9;
-  }
-.contenedor-acerca {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100%; 
-     
-}
-.items {
-    display: flex;
-    flex-direction: column;
-    background-color: #e9e9e9;
-    height: auto;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 2rem;
-    box-sizing: border-box;
-    padding-top: 150px;
-    min-height: 60vh;
-}
-.items h1 {
-    color: #000000;
-    padding: 1rem;
-    font-size: 4rem;
-    font-weight: 200;
-    text-align: center;
-    margin-bottom: 2rem;
-}
-.items p {
-    max-width: 1500px;
-    font-size: 1.5rem;
-    height: auto;
-    background-color: #e9e9e9;
-}
-img {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-}
-.contenedor-foto {
-    display: flex;
-    flex-direction: column;
-    background-color: #e9e9e9;
-    padding: 5rem;
-    width: 100%;
-    box-sizing: border-box;
+.nosotros {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4rem;
+  align-items: center;
 }
 
-@media (max-width: 480px) {
-    .items h1 {
-        font-size: 2rem;
-        padding: 1rem;
-    }
-    
-    .contenedor-foto {
-        padding: 1rem;
-    }
-    .items p {
-        font-size: 1rem;
-        padding: 0 1rem;
-        width: 100%;
-        height: auto;
-    }
+.nosotros-texto p {
+  color: var(--texto-suave);
+  margin: 0 0 1.25rem;
+  max-width: 520px;
+}
+
+.nosotros-texto .boton {
+  margin-top: 0.75rem;
+}
+
+.nosotros-foto {
+  border-radius: var(--radio);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-height: 600px;
+}
+
+.nosotros-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.valores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4.5rem;
+}
+
+.valor {
+  padding: 1.75rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.valor-numero {
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  color: var(--acento);
+}
+
+.valor h2 {
+  font-size: 1.6rem;
+  margin: 0.5rem 0;
+}
+
+.valor p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 860px) {
+  .nosotros {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .nosotros-foto {
+    aspect-ratio: 16 / 10;
+  }
+
+  .valores {
+    grid-template-columns: 1fr;
+    margin-top: 3rem;
+  }
 }

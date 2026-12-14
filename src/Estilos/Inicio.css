@@ -1,488 +1,422 @@
- *{
-  margin: 0;
- }
-.inicio-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;   
-    width: 100%;   
-    margin: 0 auto;   
-    background-color: #e9e9e9;
-    padding-top: 90px;
-    color: rgb(0, 0, 0);
-    box-sizing: border-box;
-  }
-  .slider {
-    position: relative;
-    max-width: 1500px;
-    width: 100%;
-    height: 500px;
-    margin: 0 auto;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .fade-in {
-    opacity: 1;
-    transition: opacity 0.5s ease-in-out;
-  }
-  
-  .fade-out {
-    opacity: 0;
-    transition: opacity 0.5s ease-in-out;
-  }
-  
-  .banner{
-    width: 100%;
-  }
-  
-  .imagen-slider {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    filter: sepia(0.5) saturate(0.20) brightness(0.9);
-    transition: opacity 0.5s ease-in-out;
-    height: 500px;
-     
-  }
-  
-  
-  
-  .slider button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    border: none;
-    background-color: transparent;
-    font-size: 2rem;
-    cursor: pointer;
-    padding: 0.5rem;
-    user-select: none;
-    transition: background-color 0.3s ease;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    width: 32px;
-    color: black;
-  }
- 
-  .slider button:first-of-type {
-    left: 15px;
-    color: black;
-  }
-  
-  .slider button:last-of-type {
-    right: 15px;
-    color: black;
-  }
-
-  
-  /*estilos para servicios*/
-  .servicios {
-    display: flex;
-     flex-direction: column;
-    align-items: center;    
-    text-align: center;
-    background-color: #333;
-    width: 100%;
-    margin: 20px;
-    box-sizing: border-box;
-     
-    min-height: 800px;
-    justify-content: center;
-    
-  }
- 
-    /*estilos para el boton de ver servicios*/
-    .btn-ver-servicios {
-        background-color: #ffffff;
-        color: rgb(0, 0, 0);
-        padding: 12px 25px;
-        border: none;
-        cursor: pointer;
-        font-size: 1rem;
-        width: 150px;  
-        text-decoration: none;
-        margin: auto;
-       
-      
-    }
-    /*estilos btn iniciar sesion icono*/
-    .login-link {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: white;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.3s ease;
-    }
-    
-    .login-link:hover {
-      color: #666666; /* o cualquier color que combine con tu diseño */
-    }
-    
-    .login-icon {
-      font-size: 1rem;
-    }
-    
-    /*estilos para el boton de ver servicios hover*/
-    .btn-ver-servicios:hover {
-        transition: background-color 0.3s ease;
-        background-color: #000000;
-        color: white;
-       
-        border: 1px solid white;
-    }
-  
-    .servicios-lista {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 20px;
-        padding: 0 20px;
-        box-sizing: border-box;
-        width: 100%;
-         min-height: 700px;
-        max-width: 1800px;
-          align-content: center;
-          background-color: #333;
-         
-        
-      }
-      
-  .contenedor-btn-verservicios{
-    display: flex;
-    flex-direction: column;
-    background-color: #212121;
-  }
-  .servicio-item h3 {
-    color: #fff;
-    font-family: 'Playfair Display', serif;
-    font-weight: 500;
-    margin: 20px;
-  }
-  .servicio-item p {
-    color: #fff;
-     
-  }
-  .servicio-item img {
-     
-     
-       height: 500px;
-          display: block;
-      
-    object-fit: cover;  
-    
-     
-      
-    
-  }
-  .servicio-item img:hover {
-    
-    filter: sepia(0.5) saturate(0.20) brightness(0.8);
-    transition:  0.3s ease;
-
-  }
-  .servicio-item {
-    flex: 1 1 300px; /* permite que crezca y se acomode */
-    width:  100%;
-    box-sizing: border-box;
-    margin: 10px; 
-    display: flex;
-    max-width: 500px;
-    flex-direction: column;
-     
-  }
-  .texto-sobre-imagen {
-    position: absolute;
-    height: 300px;
-    top: 80px;
-    right: 60px;
-    z-index: 10; /* para que quede sobre todo */
-    color: rgb(0, 0, 0);
-    width: 600px;
-     
-     
-  }
-  .testimonios {
-    background-color: #E5DCBC;
-    padding: 40px 20px;
-    text-align: center;
-    width: 100%;
-    flex-wrap: wrap;
-    min-height: 800px;
-    
-  }
-  
- 
-  
-  .testimonios-contenedor {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-    max-width: 1500px;
-    margin: 0 auto;
-    background-color: #E5DCBC;
-    min-height: 700px;
-    width: 100%;
-    align-items: center;
-    
-    
-   
-  }
-  
-  .testimonio-item {
-    background-color: rgb(255, 255, 255);
-    box-shadow: 0 2px 8px rgba(245, 245, 245, 0.1);
-    width: 450px; /* ancho fijo o máximo */
-    height: 550px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    
-    
-  }
-  .testimonio-item:hover {
-     
-    transition:   0.3s ease;
-    cursor: pointer;
-    background-color: #6e6d6d;
-  }
-  .fondo-negro {
-    background-color: #212121; /* negro */
-  }
-  .testimonio-item p {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    margin-bottom: 15px;
-    color: #000000;
-    font-weight: 500;
-  }
-  .icono-comilla {
-    font-size: 5rem;        /* Tamaño grande */
-    color: rgb(245, 202, 154);           /* O el color que prefieras */
-    margin: 0 auto;         /* Centrado horizontal */
-  }
-  .icono-comilla:hover {
-     color: rgb(0, 0, 0);
-     transition:   0.3s ease;
-  }
-  .testimonio-item h4 {
-    font-weight: 300;
-    color: #000000;
-    
-  }
-  
-  /* Para que la tercera tarjeta que es slider tenga transición fade */
-  .slider-testimonios p,
-  .slider-testimonios h4 {
-    transition: opacity 0.5s ease-in-out;
-  }
-  
-  .texto-sobre-imagen h1 {
-    margin: 0 0 15px 0; /* espacio abajo */
-    font-size: 4rem;
-    text-align: center;
-    font-family: 'Playfair Display', serif;
-    font-weight: 300;
-  }
-  .btn-reservar1 {
-    position: absolute;
-    background-color: #000000;
-    color: white;
-    padding: 12px 25px;
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-    width: 150px;
-    transition:  0.3s ease;
-    text-decoration: none;
-    right: 210px;
-    display: flex;            /* hace que el contenido sea flexbox */
-    justify-content: center;  /* centra horizontalmente */
-    align-items: center;      /* centra verticalmente */
-  }
-  
-  
-  .btn-reservar1:hover {
-    background-color: transparent;
-    border: 1px solid;
-    color: #000000;
-    transition: background-color 0.3s ease;
-  }
-
-
-  /*vista tablets*/
-  @media screen and (min-width: 1201px) and (max-width: 1280px) {
-    .servicio-item {
-        flex: 1 1 45%;
-        max-width: 90%;
-        
-    }
-    .servicios-lista {
-        padding: 0 10px;
-        flex-direction: column;
-        display: flex;
-        align-content: center;
-      }
-      .texto-sobre-imagen {
-        position: absolute;
-        top: 30px;
-        right: 30px;
-        width: auto;
-        height: auto;
-        text-align: right;
-        z-index: 10;
-      }
-      
-      .texto-sobre-imagen h1 {
-        font-size: 2rem;
-        margin: 0 0 10px 0;
-      }
-      
-     
-      
-     
-       
-    .slider {
-        width: 100%;
-        overflow: hidden;
-        
-      }
-    
-  }
-  /* Tablets desde 768px hasta 1280px */
-  @media (min-width: 768px) and (max-width: 1280px) {
-
-    /* Slider ajustado al ancho del viewport, sin overflow */
-    .slider {
-      width: 100%;
-      max-width: 100%;
-      overflow: hidden;
-      position: relative;
-    }
-    .btn-reservar1 {
-      position: absolute;
-      background-color: #000000;
-      color: white;
-      padding: 12px 25px;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      width: 150px;
-      transition:  0.3s ease;
-      text-decoration: none;
-      right: 20px;
-      display: flex;            /* hace que el contenido sea flexbox */
-      justify-content: center;  /* centra horizontalmente */
-      align-items: center;      /* centra verticalmente */
-    }
-    /* Imagen del slider se adapta sin deformarse ni salirse */
-    .imagen-slider {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  
-    /* Texto sobre imagen: posición fija arriba a la derecha */
-    .texto-sobre-imagen {
-      position: absolute;
-      top: 30px;
-      right: 30px;
-      width: auto;
-      height: auto;
-      text-align: right;
-      z-index: 10;
-    }
-  
-    /* Tamaño de título un poco más pequeño para tablets */
-    .texto-sobre-imagen h1 {
-      font-size: 2rem;
-      margin-bottom: 10px;
-    }
-  
-    /* Botón reservar justo abajo del título y alineado a la derecha */
-    .slider .texto-sobre-imagen .btn-reservar {
-      position: absolute;
-      top: 150px;
-      right: 30px;
-      width: 110px;
-      font-size: 0.9rem;
-     
-    }
-  
-    /* Servicios en columna, centrados, sin cambiar anchos visuales */
-    .servicios-lista {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-       
-    }
-  
-    /* Cada servicio ocupa el 90% de ancho máximo, con margen */
-    .servicio-item {
-      width: 90%;
-      max-width: 500px;
-      margin-bottom: 20px;
-    }
-    .btn-ver-servicios {
-      margin: 20px;
- }
-  }
-  
-  
-  
-  
-  /*moviles*/
-  @media (max-width: 600px){
-   
-    .servicio-item {
-        width: 90%;
-      }
-      .slider {
-        width: 100%;
-        height: 400px;
-        overflow-x: hidden;
-      }
-      .servicios-lista {
-        flex-direction: column;
-        align-items: center;
-        flex-wrap: wrap;
-        display: flex;
-         
-      }
-      .texto-sobre-imagen {
-        display: none;
-        
-      }
-      
-      
-      .btn-ver-servicios {
-        margin: 20px;
-    }
-    .inicio-container{
-      padding-top: 170px;
-    }
- 
-  
-   
+/* ---------- Slider principal ---------- */
+.hero {
+  position: relative;
+  height: calc(100vh - var(--alto-nav));
+  min-height: 520px;
+  max-height: 820px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: #fff;
 }
- 
-  
-  
-  
-  
- 
-  
-  
- 
-  
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 30%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.2s ease, transform 7s ease;
+}
+
+.hero-slide.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Degradé para que el texto se lea sobre cualquier foto */
+.hero-sombra {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 16, 14, 0.78) 0%, rgba(20, 16, 14, 0.45) 45%, rgba(20, 16, 14, 0.1) 100%);
+}
+
+.hero-contenido {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.hero-etiqueta {
+  color: #e2c4a3;
+}
+
+.hero-titulo {
+  max-width: 620px;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  animation: aparecer 0.8s ease;
+}
+
+.hero-texto {
+  max-width: 460px;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 2rem;
+}
+
+.hero-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-controles {
+  position: absolute;
+  z-index: 1;
+  right: 1.5rem;
+  bottom: 4.5rem; /* por encima de la barra blanca de datos, que se superpone al slider */
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-flecha {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-flecha:hover {
+  background: #fff;
+  color: var(--texto);
+}
+
+.hero-puntos {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hero-punto {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-punto.activo {
+  width: 28px;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-titulo {
+    transition: opacity 0.3s ease;
+    transform: none;
+    animation: none;
+  }
+}
+
+/* ---------- Datos rápidos ---------- */
+.datos-rapidos {
+  max-width: 1120px;
+  margin: -2.5rem auto 0;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.dato {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 1.6rem;
+}
+
+.dato + .dato {
+  border-left: 1px solid var(--borde);
+}
+
+.dato > svg {
+  flex-shrink: 0;
+  font-size: 1.3rem;
+  color: var(--acento);
+}
+
+.dato div {
+  display: flex;
+  flex-direction: column;
+}
+
+.dato strong {
+  font-size: 0.95rem;
+}
+
+.dato span {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Servicios destacados ---------- */
+.encabezado-fila {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.encabezado-fila .titulo-seccion {
+  margin-bottom: 0;
+}
+
+.destacados {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.destacado {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.destacado:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra);
+}
+
+.destacado-foto {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.destacado-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.destacado:hover .destacado-foto img {
+  transform: scale(1.05);
+}
+
+.destacado-cuerpo {
+  padding: 1.4rem 1.5rem 1.5rem;
+}
+
+.destacado-cuerpo h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.destacado-cuerpo p {
+  margin: 0 0 1.25rem;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.destacado-pie {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borde);
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.destacado-pie strong {
+  color: var(--texto);
+  font-size: 1rem;
+}
+
+/* ---------- Servicio más pedido ---------- */
+.popular {
+  background: var(--fondo-alt);
+}
+
+.popular-grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.popular-foto {
+  border-radius: var(--radio);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  max-height: 560px;
+}
+
+.popular-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.popular-texto p {
+  color: var(--texto-suave);
+  margin: 0 0 1.75rem;
+  max-width: 440px;
+}
+
+.popular-datos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: flex;
+  gap: 2.5rem;
+}
+
+.popular-datos li {
+  display: flex;
+  flex-direction: column;
+}
+
+.popular-datos span {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+.popular-datos strong {
+  font-family: var(--fuente-titulos);
+  font-size: 2rem;
+}
+
+/* ---------- Opiniones ---------- */
+.testimonios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.testimonio {
+  margin: 0;
+  padding: 1.75rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.testimonio-estrellas {
+  display: flex;
+  gap: 0.2rem;
+  color: #d4a24c;
+  margin-bottom: 1rem;
+}
+
+.testimonio blockquote {
+  margin: 0 0 1.25rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+.testimonio figcaption {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+/* ---------- Llamado final ---------- */
+.cierre {
+  padding: 5rem 1.5rem;
+  background: var(--oscuro);
+  color: #fff;
+  text-align: center;
+}
+
+.cierre h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 0.75rem;
+}
+
+.cierre p {
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0 0 2rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .destacados,
+  .testimonios {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .popular-grilla {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .popular-foto {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 560px;
+    align-items: flex-end;
+    padding-bottom: 6rem;
+  }
+
+  .hero-sombra {
+    background: linear-gradient(0deg, rgba(20, 16, 14, 0.85) 0%, rgba(20, 16, 14, 0.4) 60%, rgba(20, 16, 14, 0.15) 100%);
+  }
+
+  .hero-controles {
+    left: 1.5rem;
+    right: auto;
+  }
+
+  .datos-rapidos {
+    grid-template-columns: 1fr;
+    margin: 1.5rem 1rem 0;
+  }
+
+  .dato + .dato {
+    border-left: none;
+    border-top: 1px solid var(--borde);
+  }
+
+  .encabezado-fila {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .destacados,
+  .testimonios {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,161 +1,89 @@
-import './../Estilos/Contacto.css' 
 import { useState } from 'react';
 import { Helmet } from 'react-helmet';
+import { FaPhoneAlt, FaRegEnvelope, FaRegClock, FaMapMarkerAlt } from 'react-icons/fa';
 import axios from 'axios';
+import '../Estilos/Contacto.css';
 
+const VACIO = { nombre: '', email: '', mensaje: '' };
 
 function Contacto() {
+  // Antes el estado empezaba con otros campos (fecha, hora, servicio) y los del formulario quedaban sin valor inicial
+  const [datos, setDatos] = useState(VACIO);
+  const [estado, setEstado] = useState(null); // { tipo: 'exito' | 'error', texto }
+  const [enviando, setEnviando] = useState(false);
 
-  const [formData, setFormData] = useState({
-    nombre: '',
-    fecha: '',
-    hora: '',
-    servicio: ''
-  });
+  const cambiar = (e) => setDatos({ ...datos, [e.target.name]: e.target.value });
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value
-    }));
-  };
-
-
-  const handleSubmit = async (e) => {
+  const enviar = async (e) => {
     e.preventDefault();
-  
+    setEnviando(true);
+    setEstado(null);
     try {
-      const response = await axios.post('/contacto', formData);
-      console.log('Mensaje enviado:', response.data);
-      alert('Mensaje enviado con éxito! Gracias por contactarte.');
-  
-      // Limpiar formulario
-      setFormData({
-        nombre: '',
-        apellido: '',
-        celular: '',
-        email: '',
-        mensaje: '',
-        fecha: '',
-        hora: '',
-        servicio: ''
-      });
+      await axios.post('/contacto', datos);
+      setDatos(VACIO);
+      setEstado({ tipo: 'exito', texto: '¡Gracias! Recibimos tu mensaje y te respondemos a la brevedad.' });
     } catch (error) {
-      console.error('Error enviando mensaje:', error.response?.data || error.message);
-      alert('Error al enviar el mensaje, intentá nuevamente.');
+      setEstado({ tipo: 'error', texto: error.response?.data?.error || 'No se pudo enviar el mensaje, intentá nuevamente.' });
+    } finally {
+      setEnviando(false);
     }
   };
-  
 
   return (
-    <section className="seccion-contacto">
-      <Helmet>
-        <title>Contacto | Peluquería Erika</title>
-        <meta name="description" content="Contactá con Peluquería Erika: teléfono, email, horario y dirección. Estamos para vos en Maldonado." />
-        <meta name="keywords" content="contacto, peluquería, teléfono, email, horario, dirección, Maldonado" />
-      </Helmet>
+    <>
+      <section className="seccion">
+        <Helmet>
+          <title>Contacto | Corte&Estilo</title>
+          <meta name="description" content="Teléfono, email, horario y dirección de Corte&Estilo, peluquería en Maldonado." />
+        </Helmet>
 
-      <h1 className="titulo-contacto">Contacto</h1>
-      <p className="descripcion-contacto">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam. Nemo enim ipsam voluptatem quia voluptas.
-      </p>
+        <div className="contenedor contacto">
+          <div>
+            <span className="etiqueta">Contacto</span>
+            <h1 className="titulo-seccion">Hablemos</h1>
+            <p className="texto-seccion">¿Tenés una consulta sobre un servicio o un evento? Escribinos o pasá por el salón.</p>
 
-      <div className="contenedor-grande-contacto">
-        <div className="contenedor-cajas-contacto">
-          <div className="caja-contacto">
-            <h2>Teléfono & Email</h2>
-            <p>📞 099 123 456</p>
-            <p>✉️ contacto@pelu.com</p>
+            <ul className="contacto-datos">
+              <li><FaPhoneAlt /><div><strong>Teléfono</strong><a href="tel:+59899123456">099 123 456</a></div></li>
+              <li><FaRegEnvelope /><div><strong>Email</strong><a href="mailto:contacto@corteyestilo.com">contacto@corteyestilo.com</a></div></li>
+              <li><FaRegClock /><div><strong>Horario</strong><span>Lunes a sábado, 9:00 a 18:00</span></div></li>
+              <li><FaMapMarkerAlt /><div><strong>Dirección</strong><span>Avenida Principal 123, Maldonado</span></div></li>
+            </ul>
           </div>
 
-          <div className="caja-contacto1">
-            <h2>Horario laboral</h2>
-            <p>Lunes a Sábado</p>
-            <p>9:00 a 18:00 hs</p>
-          </div>
-
-          <div className="caja-contacto">
-            <h2>Dirección</h2>
-            <p>Avenida Principal 123</p>
-            <p>Maldonado, Uruguay</p>
-          </div>
-        </div>
-      </div>
-      <form onSubmit={handleSubmit} className="formulario-contacto">
-        <div className="fila-contacto">
-          <div className="campo-individual">
-            <label>Nombre</label>
-            <input
-              type="text"
-              name="nombre"
-              value={formData.nombre}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="campo-individual">
-            <label>Apellido</label>
-            <input
-              type="text"
-              name="apellido"
-              value={formData.apellido}
-              onChange={handleChange}
-              required
-            />
-          </div>
-        </div>
-
-          <div className="fila-contacto">
-            <div className="campo-individual">
-              <label>Celular</label>
-              <input
-                type="tel"
-                name="celular"
-                value={formData.celular}
-                onChange={handleChange}
-                required
-              />
+          <form onSubmit={enviar} className="contacto-form tarjeta">
+            <div className="campo">
+              <label htmlFor="c-nombre">Nombre</label>
+              <input id="c-nombre" name="nombre" value={datos.nombre} onChange={cambiar} autoComplete="name" required />
+            </div>
+            <div className="campo">
+              <label htmlFor="c-email">Email</label>
+              <input id="c-email" name="email" type="email" value={datos.email} onChange={cambiar} autoComplete="email" required />
+            </div>
+            <div className="campo">
+              <label htmlFor="c-mensaje">Mensaje</label>
+              <textarea id="c-mensaje" name="mensaje" rows="5" value={datos.mensaje} onChange={cambiar} minLength={10} required />
             </div>
 
-          <div className="campo-individual">
-            <label>Email</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
+            {estado && <p className={`contacto-estado ${estado.tipo}`}>{estado.texto}</p>}
+
+            <button type="submit" className="boton boton-oscuro" disabled={enviando}>
+              {enviando ? 'Enviando...' : 'Enviar mensaje'}
+            </button>
+          </form>
         </div>
+      </section>
 
-        <div className="campo-contacto-msj">
-          <label>Déjanos un mensaje</label>
-          <textarea
-            name="mensaje"
-            value={formData.mensaje}
-            onChange={handleChange}
-            rows="5"
-            required
-          />
-        </div>
-
-        <button type="submit" className="boton-contacto">Enviar</button>
-      </form>
-
-      <div className="mapa-contacto">
+      <div className="contacto-mapa">
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3271.2053802246255!2d-54.966024387886804!3d-34.92638577449861!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95751013e38c58a7%3A0xae8b32cc5d157653!2sRb.%20Dr.%20Claudio%20Williman%2C%20Departamento%20de%20Maldonado!5e0!3m2!1ses-419!2suy!4v1754148397401!5m2!1ses-419!2suy"
           allowFullScreen=""
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title="Mapa ubicación"
-        ></iframe>
-      </div>      
-
-    </section>
+          title="Mapa con la ubicación del salón"
+        />
+      </div>
+    </>
   );
 }
 

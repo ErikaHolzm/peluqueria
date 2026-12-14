@@ -1,23 +1,21 @@
 .reservas-admin {
-  max-width: 760px;
-  margin: 120px auto 40px;
-  padding: 25px 20px;
-  background-color: #f2f2f2;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  box-sizing: border-box;
+  max-width: 820px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
 }
 
 .reservas-admin h2 {
-  text-align: center;
-  font-weight: 200;
-  font-size: 2rem;
-  margin: 0 0 8px;
+  font-size: 2.2rem;
+  margin-bottom: 0.25rem;
 }
 
 .reservas-admin-resumen {
-  text-align: center;
-  color: #555;
-  margin: 0 0 24px;
+  color: var(--texto-suave);
+  margin: 0 0 1.5rem;
 }
 
 .reservas-admin-lista {
@@ -28,11 +26,11 @@
 
 .reserva-admin {
   display: grid;
-  grid-template-columns: 90px 1fr auto;
+  grid-template-columns: 100px 1fr auto;
   align-items: center;
-  gap: 16px;
-  padding: 14px 8px;
-  border-bottom: 1px solid rgba(77, 77, 77, 0.25);
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--borde);
 }
 
 .reserva-admin-cuando {
@@ -46,57 +44,70 @@
 }
 
 .reserva-admin-cuando span {
-  color: #555;
+  color: var(--acento-oscuro);
+  font-weight: 600;
 }
 
 .reserva-admin-datos {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   min-width: 0;
 }
 
+.reserva-admin-datos span {
+  color: var(--texto-suave);
+  font-size: 0.93rem;
+}
+
 .reserva-admin-contacto {
-  color: #666;
-  font-size: 0.9rem;
+  font-size: 0.85rem !important;
   overflow-wrap: anywhere;
 }
 
 .reserva-admin-cancelar {
-  padding: 8px 14px;
-  background: #fff;
-  color: #b42318;
-  border: 1px solid #b42318;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #f1c4bf;
+  background: transparent;
+  color: var(--error);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
-  font-size: 0.95rem;
 }
 
 .reserva-admin-cancelar:hover {
-  background: #b42318;
+  background: var(--error);
+  border-color: var(--error);
   color: #fff;
 }
 
 .reservas-admin-estado {
-  margin: 140px auto;
+  margin: 5rem auto;
   text-align: center;
 }
 
 .reservas-admin-error {
-  color: #b42318;
+  color: var(--error);
 }
 
 @media (max-width: 600px) {
   .reservas-admin {
-    margin: 200px 12px 40px;
+    margin: 1.5rem 1rem;
+    padding: 1.25rem;
   }
 
   .reserva-admin {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 0.5rem;
   }
 
   .reserva-admin-cuando {
     flex-direction: row;
-    gap: 8px;
+    gap: 0.5rem;
+  }
+
+  .reserva-admin-cancelar {
+    justify-self: start;
   }
 }

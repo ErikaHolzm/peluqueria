@@ -1,32 +1,50 @@
-import './../Estilos/AcercaDe.css';
-import acercade from './../imagenes/acercade/acercade.avif';
 import { Helmet } from 'react-helmet';
+import { Link } from 'react-router-dom';
+import '../Estilos/AcercaDe.css';
+import fotoEquipo from '../imagenes/acercade/acercade.avif';
+
+const VALORES = [
+  { titulo: 'Escuchamos primero', texto: 'Antes de cortar o teñir, hablamos de lo que querés y de lo que le queda bien a tu pelo.' },
+  { titulo: 'Productos profesionales', texto: 'Trabajamos con marcas profesionales que cuidan el cabello y el color.' },
+  { titulo: 'Tu tiempo importa', texto: 'Reservás en línea y te atendemos a la hora acordada.' },
+];
 
 function AcercaDe() {
   return (
-    <section className='contenedor-acerca'>
+    <section className="seccion">
       <Helmet>
-        <title>Acerca de | Peluquería Erika</title>
-        <meta name="description" content="Conocé más sobre nuestra historia, valores y equipo en Peluquería Erika." />
-        <meta name="keywords" content="Peluquería, Acerca de, Historia, Equipo, Belleza" />
+        <title>Nosotros | Corte&Estilo</title>
+        <meta name="description" content="Conocé a Corte&Estilo, peluquería en Maldonado: nuestra forma de trabajar y nuestro equipo." />
       </Helmet>
 
-      <article className='items'>
-        <h1>Acerca de</h1>
-        <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-          Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
-          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. 
-          Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. 
-          Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit.
-        </p>
-      </article>
+      <div className="contenedor nosotros">
+        <div className="nosotros-texto">
+          <span className="etiqueta">Nosotros</span>
+          <h1 className="titulo-seccion">Una peluquería de barrio con mirada actual</h1>
+          <p>
+            Corte&Estilo nació en Maldonado con una idea simple: que ir a la peluquería sea un momento para vos.
+            Somos un equipo chico de estilistas que se capacita todos los años en técnicas de corte y color.
+          </p>
+          <p>
+            Atendemos con turno para que no tengas que esperar, y nos tomamos el tiempo de entender qué buscás
+            antes de empezar: un cambio grande, un retoque o el peinado para un día especial.
+          </p>
+          <Link to="/reservar" className="boton boton-oscuro">Reservar turno</Link>
+        </div>
 
-      <div className="contenedor-foto">
-        <img
-          src={acercade}
-          alt="Equipo de Peluquería Erika trabajando"
-        />
+        <div className="nosotros-foto">
+          <img src={fotoEquipo} alt="Estilista trabajando en el salón" />
+        </div>
+      </div>
+
+      <div className="contenedor valores">
+        {VALORES.map((v, i) => (
+          <article key={v.titulo} className="valor">
+            <span className="valor-numero">0{i + 1}</span>
+            <h2>{v.titulo}</h2>
+            <p>{v.texto}</p>
+          </article>
+        ))}
       </div>
     </section>
   );

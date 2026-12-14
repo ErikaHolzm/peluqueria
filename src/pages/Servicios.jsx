@@ -1,46 +1,44 @@
 import { Helmet } from 'react-helmet';
-import '../Estilos/Servicios.css';
 import { Link } from 'react-router-dom';
-
+import { FaRegClock } from 'react-icons/fa';
+import '../Estilos/Servicios.css';
+import { SERVICIOS, formatearPrecio } from '../datos/servicios';
 
 function Servicios() {
-  const listaServicios = [
-    { nombre: 'Lavado y secado', duracion: '1 h', precio: 600 },
-    { nombre: 'Corte', duracion: '1 h', precio: 150 },
-    { nombre: 'Corte y secado', duracion: '1 h', precio: 200 },
-    { nombre: 'Coloración simple', duracion: '1 h', precio: 700 },
-    { nombre: 'Luces', duracion: '1 h', precio: 600 },
-    { nombre: 'Cabello de novia', duracion: '1 h', precio: 800 },
-  ];
-
   return (
-    <section className="servicios-columna">
+    <section className="seccion">
       <Helmet>
-        <title>Servicios | Peluquería Erika</title>
-        <meta name="description" content="Servicios profesionales de peluquería como corte, secado, coloración y más en Peluquería Erika." />
-        <meta name="keywords" content="peluquería, servicios, corte, coloración, reservar, Erika, secado" />
+        <title>Servicios y precios | Corte&Estilo</title>
+        <meta name="description" content="Cortes, lavado y secado, peinados, coloración, luces y novias. Precios y duración de cada servicio." />
       </Helmet>
 
-      <h1 className="titulo-servicios">Nuestros Servicios</h1>
+      <div className="contenedor">
+        <span className="etiqueta">Servicios y precios</span>
+        <h1 className="titulo-seccion servicios-titulo">Nuestros servicios</h1>
+        <p className="texto-seccion">
+          Todos los servicios incluyen asesoramiento previo. Los precios son orientativos y pueden variar según el largo del cabello.
+        </p>
 
-      {listaServicios.map((servicio, index) => (
-      <div className="servicio-item" key={index}>
-        <h2 className="titulo-servicio">{servicio.nombre}</h2>
-        <p className="detalle-servicio" >{servicio.duracion}</p>
-        <p className="detalle-servicio">${servicio.precio}</p>
-        <div className="boton-contenedor">
-        <Link to="/reservar" className="btn-reservar"  >
-                  Reservar
-        </Link> 
-         
-        </div>
+        <ul className="servicios-lista">
+          {SERVICIOS.map((s) => (
+            <li key={s.nombre} className="servicio-fila">
+              <div className="servicio-info">
+                <h2>{s.nombre}</h2>
+                <p>{s.descripcion}</p>
+              </div>
+              <span className="servicio-duracion">
+                <FaRegClock /> {s.duracion}
+              </span>
+              <strong className="servicio-precio">{formatearPrecio(s.precio)}</strong>
+              <Link to="/reservar" state={{ servicio: s.nombre }} className="boton boton-claro servicio-boton">
+                Reservar
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
-    ))}
-
     </section>
   );
 }
 
 export default Servicios;
-
-
